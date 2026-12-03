@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Vaultly's Marketing URL page. AdMob reads app-ads.txt only at the site root, which serves every app here. -->
+<!-- Once App Store Connect gives Vaultly its id, turn the "Coming soon" line into an App Store link, as TrainLive's. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaultly: Secret Album &amp; Private Locker</title>
+<meta name="description" content="Hide private photos and videos in an encrypted vault on your iPhone, opened only by your passcode, Face ID or Touch ID.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --card: rgba(255, 255, 255, 0.05);
+    --line: rgba(255, 255, 255, 0.09);
+    --text: #f2f6f8;
+    --muted: #a5b1b8;
+    --start: #1fa9d6;
+    --end: #41d9ff;
+    --link: #6fe3ff;
+    --on-accent: #0a0a0b;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(900px 480px at 50% -120px, rgba(65, 217, 255, 0.22), transparent 70%),
+      var(--bg);
+    min-height: 100vh;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 72px 24px 40px; }
+  .hero { text-align: center; }
+  .hero img {
+    width: 120px; height: 120px; border-radius: 27px;
+    box-shadow: 0 18px 50px rgba(65, 217, 255, 0.25);
+  }
+  h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.1; margin: 28px 0 10px; letter-spacing: -0.02em; }
+  .tagline { margin: 0 auto; max-width: 580px; color: var(--muted); font-size: 19px; }
+  .accent {
+    background: linear-gradient(90deg, var(--end), #c4f3ff);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .cta {
+    display: inline-block; margin-top: 30px; padding: 15px 30px; border-radius: 999px;
+    background: linear-gradient(90deg, var(--start), var(--end));
+    color: var(--on-accent); font-weight: 700; text-decoration: none;
+  }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px; margin-top: 64px;
+  }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+  .card h2 { font-size: 18px; margin: 0 0 6px; }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+  .help { margin-top: 48px; text-align: center; color: var(--muted); }
+  a { color: var(--link); }
+  footer {
+    margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line);
+    text-align: center; color: var(--muted); font-size: 14px;
+  }
+  footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-bottom: 14px; }
+  footer nav a { color: var(--text); text-decoration: none; }
+  footer nav a:hover { color: var(--link); }
+  footer p { margin: 6px 0; }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <img src="icon.png" alt="Vaultly app icon" width="120" height="120">
+    <h1>Vaultly</h1>
+    <p class="tagline">Your <span class="accent">private photos and videos, locked away</span> on your iPhone. Pick what you want to keep to yourself, tap Hide, and Vaultly moves it into an encrypted vault that only your passcode, Face ID or Touch ID opens.</p>
+    <span class="cta">Coming soon to the App Store</span>
+  </section>
+
+  <section class="grid" aria-label="Features">
+    <div class="card">
+      <h2>🔒  Encrypted vault</h2>
+      <p>Hidden items are encrypted on your device, and the key never leaves your keychain.</p>
+    </div>
+    <div class="card">
+      <h2>🗂️  Albums inside the vault</h2>
+      <p>Sort hidden items into your own albums, mark favorites, and bring anything back to Photos with Unhide.</p>
+    </div>
+    <div class="card">
+      <h2>✨  Edit and Enhance</h2>
+      <p>Adjust a photo or let Enhance improve it in one tap. Every edit saves a new copy, so the original stays untouched.</p>
+    </div>
+    <div class="card">
+      <h2>☁️  Encrypted backup</h2>
+      <p>Choose a folder in iCloud Drive or On My iPhone and Vaultly keeps an encrypted copy there by itself. Reinstall or move to a new iPhone and your hidden items come back.</p>
+    </div>
+    <div class="card">
+      <h2>🛡️  Private by design</h2>
+      <p>No account and no sign-up. Your photos, videos and passcode never leave your iPhone, and nothing you hide is sent to us.</p>
+    </div>
+    <div class="card">
+      <h2>🌍  Your language</h2>
+      <p>Choose the app's language inside Vaultly, on iPhone and iPad.</p>
+    </div>
+  </section>
+
+  <p class="help">Need help? Email <a href="mailto:amishapansuriya3813@gmail.com">amishapansuriya3813@gmail.com</a> or visit our <a href="https://sites.google.com/view/vaultly/help-center">Help Center</a>.</p>
+
+  <footer>
+    <nav aria-label="Links">
+      <a href="https://sites.google.com/view/vaultly/help-center">Help Center</a>
+      <a href="https://sites.google.com/view/vaultly/privacy-policy">Privacy Policy</a>
+      <a href="https://sites.google.com/view/vaultly/terms-of-use">Terms of Use</a>
+    </nav>
+    <p>Vaultly is free and supported by ads from Google AdMob, shown with your consent where the law asks for it. Ads never see what you hide. Vaultly is an independent app. iPhone, iPad, iCloud, Face ID and Touch ID are trademarks of Apple Inc.</p>
+    <p>© 2026 Amisha Pansuriya</p>
+  </footer>
+</main>
+</body>
+</html>
