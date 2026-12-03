@@ -1,480 +1,356 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- TrainLive's Marketing URL page: one train's journey told as you scroll. The root index.html is a copy with
-     asset paths under trainlive/: edit both. Example times are 12951's from the app's built-in timetable. -->
+<!-- The site's front door, told as a station: the apps are departures on a split-flap board, then a spotlight per
+     app in its own colours (TrainLive's day, then a diagonal cut into Vaultly's night), what every app promises,
+     and support links. Each app's Marketing URL is its own folder (trainlive/, vaultly/); this root also hosts
+     app-ads.txt for all of them. A new app gets a folder, a board row, a spotlight and a support row here. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TrainLive: Live Train Status for Indian Trains</title>
-<meta name="description" content="Live running status for Indian trains on iPhone: the delay, the platform and the expected time at every stop, Lock Screen tracking, station alarms and an offline estimate.">
-<link rel="canonical" href="https://amishapansuriya3813.github.io/trainlive/">
-<meta name="theme-color" content="#F6F3EC">
+<title>Amisha Pansuriya · iPhone Apps</title>
+<meta name="description" content="iPhone apps by Amisha Pansuriya: TrainLive for live Indian train status, and Vaultly, a private photo and video vault. Free, no account, supported by ads.">
+<link rel="canonical" href="https://amishapansuriya3813.github.io/">
+<meta name="theme-color" content="#F4F3EF">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="trainlive/icon.png">
-<link rel="apple-touch-icon" href="trainlive/icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="TrainLive">
-<meta property="og:url" content="https://amishapansuriya3813.github.io/trainlive/">
-<meta property="og:title" content="TrainLive: Live Train Status">
-<meta property="og:description" content="Where your Indian train is right now: delay, platform and times at every stop, on your Lock Screen and even offline.">
+<meta property="og:url" content="https://amishapansuriya3813.github.io/">
+<meta property="og:title" content="Amisha Pansuriya · iPhone Apps">
+<meta property="og:description" content="TrainLive for live Indian train status, and Vaultly, a private photo and video vault.">
 <meta property="og:image" content="https://amishapansuriya3813.github.io/trainlive/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TrainLive app icon beside an iPhone showing a train's live running status.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TrainLive: Live Train Status">
-<meta name="twitter:description" content="Where your Indian train is right now: delay, platform and times at every stop, on your Lock Screen and even offline.">
-<meta name="twitter:image" content="https://amishapansuriya3813.github.io/trainlive/og.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "TrainLive: Live Train Status",
-  "operatingSystem": "iOS",
-  "applicationCategory": "TravelApplication",
-  "description": "Live running status for Indian trains, Lock Screen tracking, station alarms and an offline estimate from a built-in timetable.",
-  "url": "https://amishapansuriya3813.github.io/trainlive/",
-  "downloadUrl": "https://apps.apple.com/app/id6840322248",
-  "image": "https://amishapansuriya3813.github.io/trainlive/og.jpg",
-  "isAccessibleForFree": true,
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-  "author": { "@type": "Person", "name": "Amisha Pansuriya", "email": "amishapansuriya3813@gmail.com" }
+  "@type": "Person",
+  "name": "Amisha Pansuriya",
+  "email": "amishapansuriya3813@gmail.com",
+  "url": "https://amishapansuriya3813.github.io/",
+  "makesOffer": [
+    { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "TrainLive: Live Train Status", "operatingSystem": "iOS", "applicationCategory": "TravelApplication", "url": "https://amishapansuriya3813.github.io/trainlive/" } },
+    { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "Vaultly: Secret Album & Private Locker", "operatingSystem": "iOS", "applicationCategory": "UtilitiesApplication", "url": "https://amishapansuriya3813.github.io/vaultly/" } }
+  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
   :root {
-    --paper: #F6F3EC;
-    --paper-2: #EDE7DA;
-    --card: #FFFDF8;
-    --ink: #0B1B33;
-    --ink-2: #4A5568;
-    --line: rgba(11, 27, 51, 0.12);
-    --blue: #1E5AA8;
-    --blue-2: #2F6FC4;
-    --blue-soft: rgba(30, 90, 168, 0.10);
-    --board: #0B1B33;
-    --amber: #FFB000;
-    --green: #2FBF71;
-    --late: #B4410C;
-    --display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --bg: #F4F3EF;
+    --card: #FFFFFF;
+    --ink: #111418;
+    --ink-2: #5A626C;
+    --line: rgba(17, 20, 24, 0.10);
+    --accent: #1E5AA8;
     --body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --wrap: 1120px;
+    --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    --wrap: 1080px;
     --pad: clamp(20px, 4vw, 40px);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body {
-    font: 17px/1.6 var(--body); color: var(--ink); background: var(--paper);
-    -webkit-font-smoothing: antialiased; overflow-x: hidden;
-  }
+  body { font: 17px/1.6 var(--body); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   img { display: block; max-width: 100%; }
-  a { color: var(--blue); }
-  :focus-visible { outline: 3px solid var(--blue-2); outline-offset: 3px; border-radius: 6px; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
   .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
-  .eyebrow {
-    font: 700 12px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue);
-  }
-  h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; line-height: 1.05; }
-  h2 { font-size: clamp(32px, 5vw, 52px); font-weight: 800; margin: 14px 0 14px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+  h1, h2, h3 { font-family: var(--display); letter-spacing: -0.025em; line-height: 1.06; }
+  h2 { font-size: clamp(30px, 4.6vw, 48px); font-weight: 800; margin: 12px 0 14px; }
   .lede { font-size: 19px; color: var(--ink-2); max-width: 600px; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  section { padding: clamp(72px, 10vw, 120px) 0; }
+  section { padding: clamp(56px, 8vw, 96px) 0; }
 
-  /* Sticky nav: paper with a blur once the page scrolls under it. */
-  .nav {
-    position: sticky; top: 0; z-index: 20;
-    background: rgba(246, 243, 236, 0.82);
-    -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
-    border-bottom: 1px solid transparent; transition: border-color 0.3s ease;
-  }
-  .nav.scrolled { border-bottom-color: var(--line); }
-  .nav .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
-  .brand { display: flex; align-items: center; gap: 10px; font: 800 19px var(--display); color: var(--ink); text-decoration: none; }
-  .brand img { width: 32px; height: 32px; border-radius: 8px; }
-  .nav nav { display: flex; gap: 22px; margin-left: auto; }
-  .nav nav a { color: var(--ink-2); text-decoration: none; font-size: 15px; font-weight: 500; }
-  .nav nav a:hover { color: var(--ink); }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 14px;
-    font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap;
-    transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
-  }
-  .btn svg { width: 18px; height: 18px; fill: currentColor; }
-  .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 10px 26px rgba(30, 90, 168, 0.28); }
-  .btn-primary:hover { background: var(--blue-2); transform: translateY(-2px); }
-  .btn-ghost { color: var(--ink); border: 1px solid var(--line); background: var(--card); }
-  .btn-ghost:hover { transform: translateY(-2px); }
-  .nav .btn { padding: 9px 16px; font-size: 14px; border-radius: 11px; box-shadow: none; }
-  @media (max-width: 820px) { .nav nav { display: none; } .nav .btn { margin-left: auto; } }
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(244, 243, 239, 0.84); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; gap: 22px; height: 60px; }
+  .nav .name { font: 800 17px var(--display); text-decoration: none; margin-right: auto; }
+  .nav a:not(.name) { color: var(--ink-2); text-decoration: none; font-size: 15px; font-weight: 500; }
+  .nav a:not(.name):hover { color: var(--ink); }
+  @media (max-width: 560px) { .nav a.hide-sm { display: none; } }
 
-  /* Hero: words on the left, a departure board on the right. */
-  .hero { padding-top: clamp(48px, 8vw, 96px); }
-  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+  /* Hero: words and facts on the left, the departures board on the right. */
+  .hero { padding-bottom: clamp(48px, 7vw, 88px); }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 5vw, 56px); align-items: center; }
   @media (max-width: 920px) { .hero .wrap { grid-template-columns: 1fr; } }
-  .hero h1 { font-size: clamp(46px, 7.4vw, 86px); font-weight: 800; margin: 18px 0 20px; }
-  .hero h1 em { font-style: normal; color: var(--blue); }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-  .hero-meta { margin-top: 18px; font: 500 13px var(--mono); color: var(--ink-2); }
+  .hero h1 { font-size: clamp(40px, 6vw, 68px); font-weight: 800; margin: 14px 0 18px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 30px; }
+  .fact { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+  .fact b { display: block; font: 800 26px/1.1 var(--display); letter-spacing: -0.02em; }
+  .fact span { font-size: 14px; color: var(--ink-2); }
 
+  /* Departures board: each app is a line you can take. Letters flip in once on load; the clock is the visitor's. */
   .board {
-    background: var(--board); color: #E8EEF7; border-radius: 22px; padding: 22px 22px 18px;
+    background: #0B1B33; color: #E8EEF7; border-radius: 24px; padding: 22px 22px 16px;
     box-shadow: 0 30px 70px rgba(11, 27, 51, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    font-family: var(--mono);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
-  .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
-  .board-title { font-weight: 700; font-size: 15px; letter-spacing: 0.08em; color: var(--amber); }
-  .board-clock { font-size: 13px; color: #9FB3CF; }
-  .board-train { font-size: 13px; color: #9FB3CF; margin-bottom: 12px; letter-spacing: 0.04em; }
-  .board-train b { color: #fff; }
-  .board table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .board th { text-align: left; font-weight: 500; font-size: 11px; letter-spacing: 0.12em; color: #7088A8; padding: 0 0 8px; }
-  .board td { padding: 9px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); white-space: nowrap; }
-  .board td:first-child { color: #fff; font-weight: 700; padding-right: 10px; }
-  .board td.stn { width: 100%; color: #D5DEEA; }
-  .board td.t { color: var(--amber); font-weight: 700; padding-left: 10px; text-align: right; }
-  .board tr.here td.stn::before {
-    content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px;
-    background: var(--green); box-shadow: 0 0 0 4px rgba(47, 191, 113, 0.18); vertical-align: 1px;
-    animation: pulse 1.8s ease-in-out infinite;
+  .board-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+  .board-title { font-weight: 700; font-size: 15px; letter-spacing: 0.1em; color: #FFB000; }
+  .board-clock { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: 0.06em; }
+  .board-clock i { font-style: normal; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .board-cols, .line { display: grid; grid-template-columns: 34px 1fr auto auto; gap: 14px; align-items: center; }
+  .board-cols { font-size: 11px; letter-spacing: 0.12em; color: #7088A8; padding-bottom: 8px; }
+  .line {
+    padding: 14px 10px; margin: 0 -10px; border-top: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px;
+    color: inherit; text-decoration: none; transition: background 0.2s ease;
+  }
+  @media (hover: hover) { .line:hover { background: rgba(255, 255, 255, 0.06); } .line:hover .arrow { translate: 4px 0; color: #FFB000; } }
+  .line img { width: 34px; height: 34px; border-radius: 8px; }
+  .line .what b { display: block; font-size: 16px; color: #fff; letter-spacing: 0.06em; }
+  .line .what span { font-size: 12px; color: #9FB3CF; }
+  .line .state { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap; }
+  .line .state.live { color: #2FBF71; }
+  .line .state.live::before {
+    content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; background: #2FBF71;
+    box-shadow: 0 0 0 4px rgba(47, 191, 113, 0.18); vertical-align: 1px; animation: pulse 1.8s ease-in-out infinite;
   }
   @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(47, 191, 113, 0); } }
-  .board-foot { margin-top: 12px; font-size: 11px; color: #7088A8; }
+  .line .state.soon { color: #FFB000; }
+  .line .arrow { color: #7088A8; transition: translate 0.2s ease, color 0.2s ease; }
+  .board-foot { margin-top: 10px; font-size: 11px; color: #7088A8; }
   .flap { display: inline-block; min-width: 0.62em; }
+  @media (max-width: 480px) { .board-cols span:nth-child(3), .line .state { font-size: 10px; } .line { gap: 10px; } }
+  .trainlive { --c-bg: #FFFDF8; --c-bg-2: #F6F3EC; --c-ink: #0B1B33; --c-ink-2: #4A5568; --c-line: rgba(11, 27, 51, 0.12); --c-accent: #1E5AA8; --c-chip: rgba(30, 90, 168, 0.10); --c-glow: rgba(30, 90, 168, 0.18); --c-frame: #0B1B33; }
+  .vaultly { --c-bg: #0A0A0B; --c-bg-2: #0D1417; --c-ink: #F2F6F8; --c-ink-2: #A5B1B8; --c-line: rgba(255, 255, 255, 0.10); --c-accent: #41D9FF; --c-chip: rgba(65, 217, 255, 0.12); --c-glow: rgba(65, 217, 255, 0.22); --c-frame: #1B2226; }
+  /* Spotlights: one band per app in its palette, words beside three fanned screenshots. Vaultly's night starts on a
+     diagonal cut over TrainLive's day; the fans are 3D stages that follow the pointer (see .fan). */
+  .spot { background: var(--c-bg-2); color: var(--c-ink); overflow: hidden; }
+  .spot.vaultly { --cut: clamp(40px, 6vw, 80px); clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%); margin-top: calc(var(--cut) * -1); padding-top: calc(clamp(56px, 8vw, 96px) + var(--cut)); }
+  .spot .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+  .spot.flip .words { order: 2; }
+  @media (max-width: 880px) { .spot .wrap { grid-template-columns: 1fr; } .spot.flip .words { order: 0; } }
+  .spot .eyebrow { color: var(--c-accent); }
+  .spot .lede { color: var(--c-ink-2); }
+  .points { list-style: none; margin: 26px 0 30px; display: grid; gap: 14px; }
+  .points li { position: relative; padding-left: 30px; color: var(--c-ink-2); }
+  .points li b { color: var(--c-ink); }
+  .points li::before {
+    content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--c-chip); box-shadow: inset 0 0 0 5px var(--c-accent);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 14px; font-weight: 700; font-size: 16px; text-decoration: none; transition: transform 0.18s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-main { background: var(--c-accent); color: var(--c-bg); }
+  .btn-line { border: 1px solid var(--c-line); color: var(--c-ink); }
+  .btn.off { opacity: 0.6; pointer-events: none; }
+  /* The fan is a real 3D stage. --px and --py (-0.5 to 0.5, the pointer over the fan, eased by the script) tilt
+     the whole stage; each phone then sits at its own depth (--z), turns its own way (--turn) and drifts by its
+     own amount (--k): the front phone most, the back ones least, which is what reads as depth. Shadows fall away
+     from the pointer and a glare slides across each screen. With no pointer, the depth stays and nothing moves. */
+  .fan {
+    position: relative; height: clamp(380px, 46vw, 520px); transform-style: preserve-3d;
+    transform: perspective(1400px) rotateX(calc(var(--py, 0) * -10deg)) rotateY(calc(var(--px, 0) * 14deg));
+  }
+  .fan .phone {
+    position: absolute; top: 50%; left: 50%; width: clamp(150px, 17vw, 210px); padding: 7px; border-radius: 30px;
+    background: var(--c-frame);
+    transform: translate3d(calc(var(--px, 0) * var(--k)), calc(var(--py, 0) * var(--k) * 0.8), var(--z)) rotateY(var(--turn));
+    box-shadow: calc(var(--px, 0) * -28px) calc(26px + var(--py, 0) * -18px) 50px rgba(0, 0, 0, var(--shade));
+    transition: translate 0.6s cubic-bezier(0.2, 0.8, 0.25, 1), rotate 0.6s cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+  .fan .phone img { border-radius: 24px; width: 100%; height: auto; }
+  .fan .phone::after {
+    content: ""; position: absolute; inset: 7px; border-radius: 24px; pointer-events: none; opacity: 0;
+    background: linear-gradient(115deg, transparent calc(28% + var(--px, 0) * 70%), rgba(255, 255, 255, var(--shine)) calc(44% + var(--px, 0) * 70%), transparent calc(60% + var(--px, 0) * 70%));
+    transition: opacity 0.5s ease;
+  }
+  .fan.live .phone::after { opacity: 1; }
+  /* Glare strength per app: Vaultly's near-black screens show white glare far more than TrainLive's light ones. */
+  .spot.trainlive { --shine: 0.22; }
+  .spot.vaultly { --shine: 0.07; }
+  .fan .phone:nth-child(1) { translate: -115% -48%; rotate: -8deg; --z: -50px; --turn: 16deg; --k: 10px; --shade: 0.22; }
+  .fan .phone:nth-child(2) { translate: -50% -52%; z-index: 2; --z: 50px; --turn: 0deg; --k: 30px; --shade: 0.34; }
+  .fan .phone:nth-child(3) { translate: 15% -48%; rotate: 8deg; --z: -50px; --turn: -16deg; --k: 10px; --shade: 0.22; }
+  /* Before the band scrolls in, the side phones sit tucked behind the middle one. */
+  .js .fan:not(.in) .phone:nth-child(1), .js .fan:not(.in) .phone:nth-child(3) { translate: -50% -50%; rotate: 0deg; }
 
-  /* Journey: a track down the left, the train rides it as you scroll, one chapter per stop. */
-  .journey { background: linear-gradient(180deg, var(--paper), var(--paper-2) 40%, var(--paper)); }
-  .journey-head { max-width: 720px; margin-bottom: clamp(40px, 6vw, 72px); }
-  .route { position: relative; padding-left: clamp(56px, 8vw, 96px); }
-  .rail {
-    position: absolute; left: clamp(22px, 3.4vw, 40px); top: 8px; bottom: 8px; width: 6px; border-radius: 3px;
-    background: repeating-linear-gradient(180deg, rgba(11, 27, 51, 0.16) 0 10px, transparent 10px 18px);
-  }
-  .rail-done {
-    position: absolute; left: 0; top: 0; width: 100%; height: var(--p, 0%); border-radius: 3px;
-    background: var(--blue);
-  }
-  .loco {
-    position: absolute; left: 50%; top: var(--p, 0%); width: 38px; height: 38px; margin: -19px 0 0 -19px;
-    border-radius: 50%; background: var(--blue); display: grid; place-content: center;
-    box-shadow: 0 0 0 6px var(--paper), 0 8px 20px rgba(30, 90, 168, 0.4);
-  }
-  .loco svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .stop { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px); align-items: center; }
-  .stop + .stop { margin-top: clamp(56px, 9vw, 110px); }
-  @media (max-width: 860px) { .stop { grid-template-columns: 1fr; } }
-  .stop::before {
-    content: ""; position: absolute; left: calc(clamp(56px, 8vw, 96px) * -1 + clamp(22px, 3.4vw, 40px) - 6px);
-    top: 10px; width: 18px; height: 18px; border-radius: 50%; background: var(--card);
-    border: 4px solid var(--blue); box-sizing: border-box;
-  }
-  .stop-time { font: 700 14px var(--mono); color: var(--blue); letter-spacing: 0.06em; }
-  .stop-time span { color: var(--ink-2); font-weight: 500; }
-  .stop h3 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 800; margin: 10px 0 12px; }
-  .stop p { color: var(--ink-2); max-width: 480px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .chip {
-    font: 500 12px var(--mono); padding: 6px 11px; border-radius: 999px;
-    background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(30, 90, 168, 0.18);
-  }
-  .chip.amber { background: rgba(255, 176, 0, 0.14); color: #8A5A00; border-color: rgba(255, 176, 0, 0.35); }
-  .phone {
-    justify-self: center; width: min(280px, 72vw); border-radius: 40px; padding: 9px; background: var(--ink);
-    box-shadow: 0 30px 60px rgba(11, 27, 51, 0.25);
-  }
-  .phone img { border-radius: 32px; width: 100%; height: auto; }
-  .note { margin-top: clamp(40px, 6vw, 64px); font: 500 12px var(--mono); color: var(--ink-2); }
+  /* Promises */
+  .promises { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 36px; }
+  .promise { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+  .promise .code { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; color: var(--accent); }
+  .promise h3 { font-size: 20px; font-weight: 800; margin: 8px 0 6px; }
+  .promise p { font-size: 15.5px; color: var(--ink-2); }
 
-  /* Screens: a snap-scrolling strip of the real app, edge to edge. It spans the whole window so shots run off the
-     screen's sides, while --edge lines the first and last up with the text column. A scroll box clips whatever
-     leaves it, so the padding above and below is the phones' shadow room; the negative margins give it back. */
-  .strip {
-    --edge: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad)));
-    display: grid; grid-auto-flow: column; grid-auto-columns: min(260px, 66vw); gap: clamp(18px, 2.4vw, 28px);
-    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
-    padding: 44px var(--edge) 80px; scroll-padding-inline: var(--edge); margin: -8px 0 -48px;
-    scrollbar-width: thin; scrollbar-color: rgba(11, 27, 51, 0.22) transparent;
+  /* Support table */
+  .support { margin-top: 32px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  .row { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); align-items: center; gap: 12px; padding: 16px 22px; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row.head { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); background: rgba(17, 20, 24, 0.03); }
+  .row .who { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+  .row .who img { width: 32px; height: 32px; border-radius: 8px; }
+  .row a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .row a:hover { text-decoration: underline; }
+  @media (max-width: 620px) {
+    .row { grid-template-columns: 1fr 1fr 1fr; }
+    .row .who { grid-column: 1 / -1; }
+    .row.head span:first-child { display: none; }
   }
-  .strip figure { scroll-snap-align: start; }
-  .strip .phone { width: 100%; box-shadow: 0 18px 40px rgba(11, 27, 51, 0.22); }
-  .strip figcaption { margin-top: 14px; font-size: 15px; color: var(--ink-2); text-align: center; }
-  .strip figcaption b { display: block; color: var(--ink); font-family: var(--display); font-size: 18px; }
+  .mail { display: inline-flex; margin-top: 28px; font: 800 clamp(20px, 3vw, 28px) var(--display); color: var(--accent); text-decoration: none; word-break: break-word; }
+  .mail:hover { text-decoration: underline; }
 
-  /* Features: ticket stubs with a perforated edge and a hover lift. */
-  .tickets { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 40px; }
-  .ticket {
-    position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-    padding: 22px 22px 22px 30px; transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .ticket::before {
-    content: ""; position: absolute; left: 14px; top: 16px; bottom: 16px; width: 2px;
-    background: repeating-linear-gradient(180deg, var(--line) 0 6px, transparent 6px 12px);
-  }
-  @media (hover: hover) { .ticket:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(11, 27, 51, 0.10); } }
-  .ticket .code { font: 700 11px var(--mono); letter-spacing: 0.14em; color: var(--blue); }
-  .ticket h3 { font-size: 20px; font-weight: 800; margin: 8px 0 6px; }
-  .ticket p { font-size: 15.5px; color: var(--ink-2); }
+  footer { padding: 32px 0 48px; color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; }
+  footer p { max-width: 640px; }
 
-  /* FAQ */
-  .faq { max-width: 820px; }
-  .faq details { border-top: 1px solid var(--line); }
-  .faq details:last-of-type { border-bottom: 1px solid var(--line); }
-  .faq summary {
-    cursor: pointer; list-style: none; padding: 20px 40px 20px 0; position: relative;
-    font: 600 19px var(--display);
-  }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after {
-    content: "+"; position: absolute; right: 4px; top: 16px; font: 500 24px var(--mono); color: var(--blue);
-    transition: transform 0.25s ease;
-  }
-  .faq details[open] summary::after { transform: rotate(45deg); }
-  .faq details p { padding: 0 0 22px; color: var(--ink-2); max-width: 700px; }
-
-  /* Contact and closer */
-  .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 36px; }
-  .contact a {
-    display: block; padding: 22px; border-radius: 18px; background: var(--card); border: 1px solid var(--line);
-    color: var(--ink); text-decoration: none; transition: transform 0.2s ease, border-color 0.2s ease;
-  }
-  .contact a:hover { transform: translateY(-2px); border-color: rgba(30, 90, 168, 0.4); }
-  .contact span { display: block; font: 700 11px var(--mono); letter-spacing: 0.14em; color: var(--blue); margin-bottom: 6px; }
-  .contact b { font: 700 18px var(--display); word-break: break-word; }
-  .closer { background: var(--board); color: #fff; text-align: center; }
-  .closer h2 { color: #fff; }
-  .closer h2 em { font-style: normal; color: var(--amber); }
-  .closer .lede { color: #B8C6DA; margin: 0 auto 30px; }
-  footer { padding: 36px 0 48px; color: var(--ink-2); font-size: 14px; }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 28px; }
-  footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-  footer nav a { color: var(--ink); text-decoration: none; }
-  footer nav a:hover { color: var(--blue); }
-  footer p { max-width: 560px; }
-
-  /* Rise-in as things scroll into view; with no script, or with Reduce Motion, everything just shows. */
-  .js .rv { opacity: 0; translate: 0 20px; transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) var(--d, 0ms), translate 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) var(--d, 0ms); }
+  .js .rv { opacity: 0; translate: 0 18px; transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) var(--d, 0ms), translate 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) var(--d, 0ms); }
   .js .rv.in { opacity: 1; translate: none; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .js .rv { opacity: 1; translate: none; transition: none; }
-    .board tr.here td.stn::before { animation: none; }
-    .btn, .ticket, .contact a { transition: none; }
+    .btn, .fan, .fan .phone, .line, .line .arrow { transition: none; }
+    .line .state.live::before, .board-clock i { animation: none; }
   }
 </style>
 <script>if ("IntersectionObserver" in window) document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<a class="sr-only" href="#journey">Skip to the journey</a>
-
-<header class="nav" id="nav">
+<header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="trainlive/icon.png" alt="" width="32" height="32">TrainLive</a>
-    <nav aria-label="Sections">
-      <a href="#journey">Journey</a>
-      <a href="#screens">Screens</a>
-      <a href="#features">Features</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="btn btn-primary" href="https://apps.apple.com/app/id6840322248">Get the app</a>
+    <a class="name" href="#top">Amisha Pansuriya</a>
+    <a href="#apps">Apps</a>
+    <a class="hide-sm" href="#promise">Promise</a>
+    <a href="#support">Support</a>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero">
+  <section class="hero" id="apps">
     <div class="wrap">
       <div>
-        <p class="eyebrow rv">Live train status · iPhone</p>
-        <h1 class="rv" style="--d: 80ms">Where's my train? <em>Right here.</em></h1>
-        <p class="lede rv" style="--d: 160ms">Type a train number like 12951, or a name like Rajdhani. TrainLive shows the current station, the delay, the platform and the expected time at every stop, then keeps up on your Lock Screen and even without signal.</p>
-        <div class="hero-cta rv" style="--d: 240ms">
-          <a class="btn btn-primary" href="https://apps.apple.com/app/id6840322248">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.8zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
-            Download on the App Store
-          </a>
-          <a class="btn btn-ghost" href="#journey">Ride along ↓</a>
+        <p class="eyebrow rv">iPhone apps by Amisha Pansuriya</p>
+        <h1 class="rv" style="--d: 80ms">Small apps. <em>One job each,</em> done well.</h1>
+        <p class="lede rv" style="--d: 160ms">TrainLive tells you where your Indian train is right now. Vaultly keeps your private photos and videos behind a lock only you can open. Pick a line on the board.</p>
+        <div class="facts">
+          <div class="fact rv" style="--d: 200ms"><b>Free</b><span>Supported by ads, nothing to buy</span></div>
+          <div class="fact rv" style="--d: 250ms"><b>No account</b><span>No sign-up, no login</span></div>
+          <div class="fact rv" style="--d: 300ms"><b>On device</b><span>Your data stays on your iPhone</span></div>
+          <div class="fact rv" style="--d: 350ms"><b>A real reply</b><span>Usually within two working days</span></div>
         </div>
-        <p class="hero-meta rv" style="--d: 320ms">Free · No account · Supported by ads</p>
       </div>
-      <div class="board rv" style="--d: 200ms" aria-label="Example departure board for train 12951">
+      <div class="board rv" style="--d: 200ms">
         <div class="board-head">
           <span class="board-title" data-flap>DEPARTURES</span>
-          <span class="board-clock">MUMBAI CENTRAL</span>
+          <span class="board-clock" id="clock" aria-hidden="true"></span>
         </div>
-        <p class="board-train"><b>12951</b> MUMBAI RAJDHANI · TO NEW DELHI</p>
-        <table>
-          <thead><tr><th>CODE</th><th>STATION</th><th>TIME</th></tr></thead>
-          <tbody>
-            <tr class="here"><td>MMCT</td><td class="stn" data-flap>Mumbai Central</td><td class="t">17:00</td></tr>
-            <tr><td>BVI</td><td class="stn" data-flap>Borivali</td><td class="t">17:20</td></tr>
-            <tr><td>ST</td><td class="stn" data-flap>Surat</td><td class="t">19:43</td></tr>
-            <tr><td>BRC</td><td class="stn" data-flap>Vadodara Jn</td><td class="t">21:06</td></tr>
-            <tr><td>RTM</td><td class="stn" data-flap>Ratlam Jn</td><td class="t">00:25</td></tr>
-            <tr><td>NAD</td><td class="stn" data-flap>Nagda Jn</td><td class="t">01:08</td></tr>
-            <tr><td>KOTA</td><td class="stn" data-flap>Kota Jn</td><td class="t">03:15</td></tr>
-            <tr><td>NDLS</td><td class="stn" data-flap>New Delhi</td><td class="t">08:32</td></tr>
-          </tbody>
-        </table>
-        <p class="board-foot">Timetable times · live times in the app</p>
+        <div class="board-cols" aria-hidden="true"><span></span><span>APP</span><span>STATUS</span><span></span></div>
+        <a class="line" href="trainlive/">
+          <img src="trainlive/icon.png" alt="" width="34" height="34">
+          <span class="what"><b data-flap>TRAINLIVE</b><span>Live train status · Travel</span></span>
+          <span class="state live">ON THE APP STORE</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="line" href="vaultly/">
+          <img src="vaultly/icon.png" alt="" width="34" height="34">
+          <span class="what"><b data-flap>VAULTLY</b><span>Private photo vault · Privacy</span></span>
+          <span class="state soon">COMING SOON</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <p class="board-foot">Tap a line for its page · the clock is yours</p>
       </div>
     </div>
   </section>
 
-  <section class="journey" id="journey">
+  <section class="spot trainlive" aria-labelledby="tl-title">
     <div class="wrap">
-      <div class="journey-head">
-        <p class="eyebrow rv">One night on the Rajdhani</p>
-        <h2 class="rv" style="--d: 60ms">Ride along from Mumbai to New Delhi.</h2>
-        <p class="lede rv" style="--d: 120ms">Fifteen and a half hours, six stops on the way and a few stretches with no signal. Here is what TrainLive does at each one.</p>
-      </div>
-
-      <div class="route" id="route">
-        <div class="rail" aria-hidden="true">
-          <div class="rail-done"></div>
-          <div class="loco"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 17l-2 4M15 17l2 4M8.5 14h.01M15.5 14h.01"/></svg></div>
+      <div class="words">
+        <p class="eyebrow rv">TrainLive · Travel</p>
+        <h2 class="rv" id="tl-title" style="--d: 60ms">Where's my train? Right here.</h2>
+        <p class="lede rv" style="--d: 120ms">Type a train number like 12951, or a name like Rajdhani, and see the running status at a glance.</p>
+        <ul class="points rv" style="--d: 180ms">
+          <li><b>Live running status.</b> The current station, the delay, the platform and the expected time at every stop.</li>
+          <li><b>Lock Screen and Dynamic Island.</b> Follow the train without opening the app.</li>
+          <li><b>Station alarms.</b> Sleep on a long trip; TrainLive rings before your stop.</li>
+          <li><b>No signal, still an estimate.</b> A built-in timetable and your GPS keep it going offline.</li>
+          <li><b>Between stations and route map.</b> Next trains from now, and the whole route on the real track.</li>
+        </ul>
+        <div class="actions rv" style="--d: 240ms">
+          <a class="btn btn-main" href="https://apps.apple.com/app/id6840322248">Download on the App Store</a>
+          <a class="btn btn-line" href="trainlive/">See the whole journey</a>
         </div>
-
-        <article class="stop">
-          <div class="rv">
-            <p class="stop-time">17:00 <span>· Mumbai Central · departs</span></p>
-            <h3>Type the number. See it move.</h3>
-            <p>Open 12951 and the running status is right there: the current or next station, the delay, the platform and the expected time at every stop, for today's run and recent ones.</p>
-            <div class="chips"><span class="chip">Live status</span><span class="chip">Delay</span><span class="chip">Platform</span><span class="chip">Every stop</span></div>
-          </div>
-          <div class="phone rv" style="--d: 120ms"><img src="trainlive/shots/status.jpg" alt="TrainLive showing a train's live status: running late, the last station crossed and the next stop." width="598" height="1300" loading="lazy"></div>
-        </article>
-
-        <article class="stop">
-          <div class="rv">
-            <p class="stop-time">19:43 <span>· Surat</span></p>
-            <h3>Pocket the phone. The Lock Screen keeps up.</h3>
-            <p>Turn on Show on Lock Screen and follow the train without opening the app: the next stop, the delay and how far along the journey is, in the Dynamic Island too.</p>
-            <div class="chips"><span class="chip">Live Activity</span><span class="chip">Dynamic Island</span></div>
-          </div>
-          <div class="phone rv" style="--d: 120ms"><img src="trainlive/shots/stops.jpg" alt="The stop list of a train with arrival and departure times and platforms." width="598" height="1300" loading="lazy"></div>
-        </article>
-
-        <article class="stop">
-          <div class="rv">
-            <p class="stop-time">00:25 <span>· Ratlam Jn</span></p>
-            <h3>No signal? Still an estimate.</h3>
-            <p>When the network drops, TrainLive estimates where the train is from the timetable built into the app. Turn on I'm on this train and your GPS sharpens it. Your location never leaves your iPhone.</p>
-            <div class="chips"><span class="chip amber">Offline</span><span class="chip">Built-in timetable</span><span class="chip">GPS on board</span></div>
-          </div>
-          <div class="phone rv" style="--d: 120ms"><img src="trainlive/shots/between.jpg" alt="Trains running between two stations, sorted from now." width="598" height="1300" loading="lazy"></div>
-        </article>
-
-        <article class="stop">
-          <div class="rv">
-            <p class="stop-time">03:15 <span>· Kota Jn</span></p>
-            <h3>Asleep? Your stop wakes you.</h3>
-            <p>Tap the bell beside your station and choose how early you want the alarm. TrainLive rings before the train is due, so you can rest on a long journey and still get off at the right stop.</p>
-            <div class="chips"><span class="chip">Station alarms</span><span class="chip">Your lead time</span></div>
-          </div>
-          <div class="phone rv" style="--d: 120ms"><img src="trainlive/shots/alarms.jpg" alt="The Alarms tab listing station alarms for upcoming journeys." width="598" height="1300" loading="lazy"></div>
-        </article>
-
-        <article class="stop">
-          <div class="rv">
-            <p class="stop-time">08:32 <span>· New Delhi · arrives</span></p>
-            <h3>The whole route, on the map.</h3>
-            <p>See every stop and where the train is now. Open the map full screen to follow the rail track it runs on, and tap any station for its times and directions.</p>
-            <div class="chips"><span class="chip">Route map</span><span class="chip">Rail track</span><span class="chip">Directions</span></div>
-          </div>
-          <div class="phone rv" style="--d: 120ms"><img src="trainlive/shots/map.jpg" alt="The full-screen route map with the train's position and named stations." width="598" height="1300" loading="lazy"></div>
-        </article>
-
-        <p class="note">Times are 12951's from TrainLive's built-in timetable. On a real run, the app shows the live ones.</p>
+      </div>
+      <div class="fan rv" aria-label="TrainLive screens">
+        <div class="phone"><img src="trainlive/shots/stops.jpg" alt="A train's stop list with times and platforms." width="598" height="1300" loading="lazy"></div>
+        <div class="phone"><img src="trainlive/shots/status.jpg" alt="A train's live running status." width="598" height="1300" loading="lazy"></div>
+        <div class="phone"><img src="trainlive/shots/map.jpg" alt="The route map on the rail track." width="598" height="1300" loading="lazy"></div>
       </div>
     </div>
   </section>
 
-  <section id="screens" style="padding-bottom: clamp(40px, 6vw, 72px)">
+  <section class="spot vaultly flip" aria-labelledby="va-title">
     <div class="wrap">
-      <p class="eyebrow rv">Screens</p>
-      <h2 class="rv" style="--d: 60ms">The app, as it really looks.</h2>
-      <p class="lede rv" style="--d: 120ms">Six screens from TrainLive on iPhone. Swipe for more.</p>
-    </div>
-    <div class="strip" tabindex="0" aria-label="App screenshots">
-      <figure><div class="phone"><img src="trainlive/shots/search.jpg" alt="Search by train number or name." width="598" height="1300" loading="lazy"></div><figcaption><b>Find any train</b>By number or by name</figcaption></figure>
-      <figure><div class="phone"><img src="trainlive/shots/status.jpg" alt="A train's live running status." width="598" height="1300" loading="lazy"></div><figcaption><b>Live status</b>Delay, platform, next stop</figcaption></figure>
-      <figure><div class="phone"><img src="trainlive/shots/stops.jpg" alt="Every stop with its times." width="598" height="1300" loading="lazy"></div><figcaption><b>Every stop</b>Expected times all the way</figcaption></figure>
-      <figure><div class="phone"><img src="trainlive/shots/map.jpg" alt="Route map on the rail track." width="598" height="1300" loading="lazy"></div><figcaption><b>Route map</b>Along the real track</figcaption></figure>
-      <figure><div class="phone"><img src="trainlive/shots/between.jpg" alt="Trains between two stations." width="598" height="1300" loading="lazy"></div><figcaption><b>Between stations</b>Next trains from now</figcaption></figure>
-      <figure><div class="phone"><img src="trainlive/shots/alarms.jpg" alt="Station alarms." width="598" height="1300" loading="lazy"></div><figcaption><b>Station alarms</b>Wake before your stop</figcaption></figure>
-    </div>
-  </section>
-
-  <section id="features" style="padding-top: clamp(40px, 6vw, 72px)">
-    <div class="wrap">
-      <p class="eyebrow rv">Also on board</p>
-      <h2 class="rv" style="--d: 60ms">Small things that help on a long trip.</h2>
-      <div class="tickets">
-        <article class="ticket rv"><p class="code">BTWN</p><h3>Between stations</h3><p>Pick From and To and see the next trains from now, with sort and filters by train type.</p></article>
-        <article class="ticket rv" style="--d: 70ms"><p class="code">RUNS</p><h3>Today and recent runs</h3><p>Check today's run, or a recent one if you are meeting a train that left yesterday.</p></article>
-        <article class="ticket rv" style="--d: 140ms"><p class="code">12/24</p><h3>Your clock</h3><p>Times follow your iPhone's 12 or 24 hour setting, and each alarm keeps its own lead time.</p></article>
-        <article class="ticket rv" style="--d: 40ms"><p class="code">PRIV</p><h3>No account</h3><p>No sign-up. Looking up a train sends only its number and the date, nothing about you.</p></article>
-        <article class="ticket rv" style="--d: 110ms"><p class="code">FREE</p><h3>Free, with ads</h3><p>Ads keep live status free for every rider. There is nothing to buy.</p></article>
-        <article class="ticket rv" style="--d: 180ms"><p class="code">A11Y</p><h3>Easy to read</h3><p>Large text, readable delay colours and Reduce Motion are all respected.</p></article>
+      <div class="words">
+        <p class="eyebrow rv">Vaultly · Privacy</p>
+        <h2 class="rv" id="va-title" style="--d: 60ms">Some photos are just for you.</h2>
+        <p class="lede rv" style="--d: 120ms">Pick the photos and videos you want to keep to yourself, tap Hide, and they move into a vault only you can open.</p>
+        <ul class="points rv" style="--d: 180ms">
+          <li><b>Encrypted on device.</b> AES-GCM, with the key kept in your iPhone's keychain.</li>
+          <li><b>Passcode, Face ID or Touch ID.</b> The vault locks again the moment you leave.</li>
+          <li><b>Albums and favourites.</b> Sorted your way, with a 30 day Recently Deleted.</li>
+          <li><b>Enhance in one tap.</b> Before and after, with the original always kept.</li>
+          <li><b>Encrypted backup.</b> To iCloud Drive or On My iPhone, ready for a new iPhone.</li>
+        </ul>
+        <div class="actions rv" style="--d: 240ms">
+          <span class="btn btn-main off">Coming soon to the App Store</span>
+          <a class="btn btn-line" href="vaultly/">See how it works</a>
+        </div>
+      </div>
+      <div class="fan rv" aria-label="Vaultly screens">
+        <div class="phone"><img src="vaultly/shots/hide.jpg" alt="Selecting photos to hide." width="598" height="1300" loading="lazy"></div>
+        <div class="phone"><img src="vaultly/shots/vault.jpg" alt="The vault with its albums." width="598" height="1300" loading="lazy"></div>
+        <div class="phone"><img src="vaultly/shots/enhance.jpg" alt="Enhance before and after." width="598" height="1300" loading="lazy"></div>
       </div>
     </div>
   </section>
 
-  <section id="faq" style="padding-top: 0">
+  <section id="promise">
     <div class="wrap">
-      <p class="eyebrow rv">FAQ</p>
-      <h2 class="rv" style="--d: 60ms">Straight answers.</h2>
-      <div class="faq rv" style="--d: 120ms">
-        <details><summary>Where does the live status come from?</summary><p>TrainLive reads public train enquiry information each time you open a train, using only the train number and the date.</p></details>
-        <details><summary>Why does it differ from the station announcement?</summary><p>Live sources can lag by a few minutes, and platforms sometimes change at short notice. Always check station announcements before you travel.</p></details>
-        <details><summary>Does it work without internet?</summary><p>Yes. With no signal, TrainLive estimates the train's position from its built-in timetable, and from your GPS if you turn on I'm on this train. Live times are always more accurate when you are connected.</p></details>
-        <details><summary>Why does it ask for my location?</summary><p>Only to estimate where the train is while I'm on this train is on, and to alert you as you near a station you set an alarm for. Your location stays on your iPhone.</p></details>
-        <details><summary>Why are there ads?</summary><p>Ads pay for TrainLive, so live train status stays free for everyone, with no account and nothing to buy.</p></details>
-        <details><summary>Is TrainLive an official railway app?</summary><p>No. TrainLive is independent and is not affiliated with Indian Railways, CRIS or IRCTC.</p></details>
+      <p class="eyebrow rv">The promise</p>
+      <h2 class="rv" style="--d: 60ms">What every app here keeps to.</h2>
+      <p class="lede rv" style="--d: 120ms">The same rules apply to every app, today's and the next ones.</p>
+      <div class="promises">
+        <article class="promise rv"><p class="code">NO ACCOUNT</p><h3>Open and use</h3><p>No sign-up, no login, no email asked for. Each app works the moment you open it.</p></article>
+        <article class="promise rv" style="--d: 70ms"><p class="code">ON DEVICE</p><h3>Your data stays yours</h3><p>Photos, locations and alarms stay on your iPhone. There is no server of ours holding them.</p></article>
+        <article class="promise rv" style="--d: 140ms"><p class="code">FREE</p><h3>Paid for by ads</h3><p>Ads from Google AdMob keep the apps free. Where the law asks, you are asked for consent first.</p></article>
+        <article class="promise rv" style="--d: 210ms"><p class="code">A REAL REPLY</p><h3>A person answers</h3><p>Write in and you hear back from the developer, usually within two working days.</p></article>
       </div>
     </div>
   </section>
 
-  <section id="contact" style="padding-top: 0">
+  <section id="support" style="padding-top: 0">
     <div class="wrap">
-      <p class="eyebrow rv">Contact</p>
-      <h2 class="rv" style="--d: 60ms">A train missing? Tell us.</h2>
-      <p class="lede rv" style="--d: 120ms">Write with the train number and what you saw. We usually reply within two working days.</p>
-      <div class="contact">
-        <a class="rv" href="mailto:amishapansuriya3813@gmail.com"><span>Email</span><b>amishapansuriya3813@gmail.com</b></a>
-        <a class="rv" style="--d: 70ms" href="https://sites.google.com/view/live-train/help-center"><span>Help Center</span><b>Answers and fixes</b></a>
-        <a class="rv" style="--d: 140ms" href="https://sites.google.com/view/live-train/privacy-policy"><span>Privacy</span><b>What stays on your iPhone</b></a>
+      <p class="eyebrow rv">Support</p>
+      <h2 class="rv" style="--d: 60ms">Help, privacy and terms.</h2>
+      <p class="lede rv" style="--d: 120ms">Every app has its own help centre, privacy policy and terms. Or just write.</p>
+      <div class="support rv" style="--d: 160ms">
+        <div class="row head"><span>App</span><span>Help</span><span>Privacy</span><span>Terms</span></div>
+        <div class="row">
+          <span class="who"><img src="trainlive/icon.png" alt="" width="32" height="32">TrainLive</span>
+          <a href="https://sites.google.com/view/live-train/help-center">Help Center</a>
+          <a href="https://sites.google.com/view/live-train/privacy-policy">Privacy Policy</a>
+          <a href="https://sites.google.com/view/live-train/terms-of-use">Terms of Use</a>
+        </div>
+        <div class="row">
+          <span class="who"><img src="vaultly/icon.png" alt="" width="32" height="32">Vaultly</span>
+          <a href="https://sites.google.com/view/vaultly/help-center">Help Center</a>
+          <a href="https://sites.google.com/view/vaultly/privacy-policy">Privacy Policy</a>
+          <a href="https://sites.google.com/view/vaultly/terms-of-use">Terms of Use</a>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="closer">
-    <div class="wrap">
-      <h2 class="rv">Next stop: <em>your platform.</em></h2>
-      <p class="lede rv" style="--d: 80ms">Free on iPhone. Type a train number and go.</p>
-      <a class="btn btn-primary rv" style="--d: 160ms" href="https://apps.apple.com/app/id6840322248">Download on the App Store</a>
+      <a class="mail rv" href="mailto:amishapansuriya3813@gmail.com">amishapansuriya3813@gmail.com</a>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>TrainLive is free and supported by ads. It is independent and is not affiliated with Indian Railways, CRIS or IRCTC. © 2026 Amisha Pansuriya</p>
-    <nav aria-label="Links">
-      <a href="https://apps.apple.com/app/id6840322248">App Store</a>
-      <a href="https://sites.google.com/view/live-train/help-center">Help Center</a>
-      <a href="https://sites.google.com/view/live-train/privacy-policy">Privacy Policy</a>
-      <a href="https://sites.google.com/view/live-train/terms-of-use">Terms of Use</a>
-    </nav>
+    <p>TrainLive is independent and is not affiliated with Indian Railways, CRIS or IRCTC. iPhone, iCloud, Face ID and Touch ID are trademarks of Apple Inc.</p>
+    <p>© 2026 Amisha Pansuriya</p>
   </div>
 </footer>
 
 <script>
-  // Rise-in, the train riding the rail with the scroll, the nav's edge, and the board's letters flipping in once.
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Rise-in as things scroll into view; the fans spread their side phones as they arrive.
   if (document.documentElement.classList.contains("js")) {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
@@ -486,45 +362,60 @@
     document.querySelectorAll(".rv").forEach((el) => io.observe(el));
   }
 
-  const nav = document.getElementById("nav");
-  const route = document.getElementById("route");
-  const rail = route.querySelector(".rail");
-  let queued = false;
-  function onScroll() {
-    queued = false;
-    nav.classList.toggle("scrolled", scrollY > 8);
-    // The train sits level with the middle of the window, held to the ends of the rail.
-    const r = rail.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (innerHeight * 0.5 - r.top) / r.height));
-    rail.style.setProperty("--p", (p * 100).toFixed(2) + "%");
+  // The board's clock is the visitor's own time, colon blinking.
+  const clock = document.getElementById("clock");
+  function tick() {
+    const d = new Date(), pad = (n) => String(n).padStart(2, "0");
+    clock.innerHTML = pad(d.getHours()) + "<i>:</i>" + pad(d.getMinutes());
   }
-  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  addEventListener("resize", onScroll);
-  onScroll();
+  tick();
+  setInterval(tick, 15000);
 
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduce) {
+    // Board letters flip through random ones before settling, once, row by row (as on TrainLive's page).
     const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     document.querySelectorAll("[data-flap]").forEach((el, row) => {
       const text = el.textContent;
       el.setAttribute("aria-label", text);
       el.textContent = "";
-      const cells = [...text].map((ch) => {
+      [...text].forEach((ch, i) => {
         const s = document.createElement("span");
         s.className = "flap";
         s.setAttribute("aria-hidden", "true");
-        s.textContent = ch === " " ? " " : glyphs[Math.floor(Math.random() * 26)];
         el.appendChild(s);
-        return [s, ch];
-      });
-      cells.forEach(([s, ch], i) => {
-        if (ch === " ") return;
         let n = 0;
         const t = setInterval(() => {
-          if (++n > 6 + i + row * 2) { s.textContent = ch; clearInterval(t); return; }
+          if (++n > 6 + i + row * 3) { s.textContent = ch; clearInterval(t); return; }
           s.textContent = glyphs[Math.floor(Math.random() * 26)];
         }, 45);
       });
     });
+
+    // Fans follow the pointer with a little lag: each frame closes 12% of the gap to the target, so the phones
+    // glide rather than snap, and drift home when the pointer leaves. See the .fan comment for what --px/--py do.
+    if (matchMedia("(hover: hover)").matches) {
+      document.querySelectorAll(".spot").forEach((spot) => {
+        const fan = spot.querySelector(".fan");
+        let tx = 0, ty = 0, cx = 0, cy = 0, frame = 0;
+        function step() {
+          cx += (tx - cx) * 0.12;
+          cy += (ty - cy) * 0.12;
+          fan.style.setProperty("--px", cx.toFixed(4));
+          fan.style.setProperty("--py", cy.toFixed(4));
+          frame = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.001 ? requestAnimationFrame(step) : 0;
+        }
+        const go = () => { if (!frame) frame = requestAnimationFrame(step); };
+        spot.addEventListener("pointermove", (e) => {
+          const r = fan.getBoundingClientRect();
+          tx = Math.max(-0.5, Math.min(0.5, (e.clientX - r.left) / r.width - 0.5));
+          ty = Math.max(-0.5, Math.min(0.5, (e.clientY - r.top) / r.height - 0.5));
+          fan.classList.add("live");
+          go();
+        });
+        spot.addEventListener("pointerleave", () => { tx = ty = 0; fan.classList.remove("live"); go(); });
+      });
+    }
   }
 </script>
 </body>

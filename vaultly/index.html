@@ -61,6 +61,9 @@
     --body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
     --wrap: 1120px;
     --pad: clamp(20px, 4vw, 40px);
+    /* Padlock masks, open and shut, shared by the step markers and the FAQ. */
+    --lock-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2.5'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 7.6-1.8'/%3E%3C/svg%3E");
+    --lock-shut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2.5' fill='%23000'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -161,8 +164,9 @@
     position: absolute; left: 0; top: 0; width: 100%; height: var(--p, 0%); border-radius: 2px;
     background: var(--cyan); box-shadow: 0 0 14px rgba(65, 217, 255, 0.6);
   }
+  /* z-index: the step markers come later in the page, so without it they paint over the lock as it passes. */
   .rider {
-    position: absolute; left: 50%; top: var(--p, 0%); width: 38px; height: 38px; margin: -19px 0 0 -19px;
+    position: absolute; z-index: 3; left: 50%; top: var(--p, 0%); width: 38px; height: 38px; margin: -19px 0 0 -19px;
     border-radius: 12px; background: var(--cyan); display: grid; place-content: center;
     box-shadow: 0 0 0 6px var(--bg-2), 0 8px 24px rgba(65, 217, 255, 0.45);
   }
@@ -170,11 +174,26 @@
   .step { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px); align-items: center; }
   .step + .step { margin-top: clamp(56px, 9vw, 110px); }
   @media (max-width: 860px) { .step { grid-template-columns: 1fr; } }
+  /* Step markers: a dark disc (::before) holding a padlock (::after), open and grey until the lock rides past, then
+     shut, filled and cyan: each step locks the photo away a little more. Centred 19px below the step's top, where
+     the script checks for the lock. */
+  .step { --mark-x: calc(clamp(56px, 8vw, 96px) * -1 + clamp(22px, 3.4vw, 40px) + 2px); }
   .step::before {
-    content: ""; position: absolute; left: calc(clamp(56px, 8vw, 96px) * -1 + clamp(22px, 3.4vw, 40px) - 7px);
-    top: 10px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg-2);
-    border: 3px solid var(--cyan); box-sizing: border-box;
+    content: ""; position: absolute; left: calc(var(--mark-x) - 15px); top: 4px; width: 30px; height: 30px;
+    border-radius: 50%; background: var(--bg-2); border: 1.5px solid var(--line); box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
   }
+  .step::after {
+    content: ""; position: absolute; left: calc(var(--mark-x) - 8px); top: 11px; width: 16px; height: 16px;
+    background: var(--text-2); -webkit-mask: var(--lock-open) center / contain no-repeat; mask: var(--lock-open) center / contain no-repeat;
+    transition: background 0.3s ease;
+  }
+  .step.passed::before { border-color: var(--cyan); box-shadow: 0 0 14px rgba(65, 217, 255, 0.45); }
+  .step.passed::after {
+    background: var(--cyan); -webkit-mask-image: var(--lock-shut); mask-image: var(--lock-shut);
+    animation: snap 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  @keyframes snap { 50% { scale: 1.3; } }
   .step-no { font-size: 13px; font-weight: 700; letter-spacing: 0.2em; color: var(--cyan); }
   .step-no span { color: var(--text-2); font-weight: 500; letter-spacing: 0.08em; }
   .step h3 { font-size: clamp(28px, 3.4vw, 38px); margin: 10px 0 12px; }
@@ -200,9 +219,38 @@
     scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
   }
   .strip figure { scroll-snap-align: start; }
-  .strip .phone { width: 100%; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06); }
+  /* Strip phones change size with the device, so bezel and corners scale with each phone's width (cqi); the outer
+     corner is the screen's plus the bezel, so both curves stay concentric. */
+  .strip figure { container-type: inline-size; }
+  .strip .phone { width: 100%; padding: 3.2cqi; border-radius: 15.3cqi; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06); }
+  .strip .phone img { border-radius: 12.1cqi; }
   .strip figcaption { margin-top: 14px; font-size: 15px; color: var(--text-2); text-align: center; }
   .strip figcaption b { display: block; color: var(--text); font: 500 20px var(--display); }
+  /* Pinned (script on): the section holds still while scrolling down slides the strip to its last screen, so the
+     page needs vertical scroll only. The script sets its height to the window plus the strip's travel, and sizes
+     the phones (--shot) to the room left under the heading, so a whole screen and its caption fit any device. */
+  .screens { padding-bottom: clamp(40px, 6vw, 72px); }
+  .screens.pinned { padding: 0; }
+  .screens.pinned .pin {
+    position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: safe center; padding-top: 64px;
+  }
+  /* Short windows (landscape phones, small laptops): just the title above, one-line captions below, so the room
+     goes to the screenshots and nothing is cut. */
+  @media (max-height: 640px) {
+    .screens.pinned .pin .eyebrow, .screens.pinned .pin .lede { display: none; }
+    .screens.pinned .pin h2 { font-size: 26px; margin: 8px 0 0; }
+    .screens.pinned .strip figcaption { font-size: 0; margin-top: 8px; }
+    .screens.pinned .strip figcaption b { font-size: 15px; line-height: 1.25; }
+  }
+  .screens.pinned .strip {
+    width: max-content; overflow: visible; scroll-snap-type: none; margin: 0; padding: 26px var(--edge) 30px;
+    grid-auto-columns: var(--shot, min(260px, 66vw));
+    will-change: translate;
+  }
+  .strip-bar { display: none; }
+  .screens.pinned .strip-bar { display: block; height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
+  .strip-bar i { display: block; height: 100%; width: calc(var(--sp, 0) * 100%); background: var(--cyan); }
 
   /* Features: glass cards, a cyan glow following the pointer on hover. */
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 40px; }
@@ -226,13 +274,35 @@
   .faq { max-width: 820px; }
   .faq details { border-top: 1px solid var(--line); }
   .faq details:last-of-type { border-bottom: 1px solid var(--line); }
-  .faq summary { cursor: pointer; list-style: none; padding: 20px 40px 20px 0; position: relative; font: 500 21px var(--display); }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after {
-    content: "+"; position: absolute; right: 4px; top: 16px; font: 300 26px var(--body); color: var(--cyan);
-    transition: transform 0.25s ease;
+  /* A closed answer is locked: grey shut padlock. Opening one unlocks it: cyan open padlock, cyan question and a
+     cyan bar in the margin, matching the step markers. */
+  .faq summary {
+    cursor: pointer; list-style: none; padding: 20px 52px 20px 0; position: relative; font: 500 21px var(--display);
+    transition: color 0.25s ease;
   }
-  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::before {
+    content: ""; position: absolute; right: 0; top: 50%; width: 34px; height: 34px; margin-top: -17px;
+    border-radius: 50%; background: var(--glass); border: 1px solid var(--line); box-sizing: border-box;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+  .faq summary::after {
+    content: ""; position: absolute; right: 9px; top: 50%; width: 16px; height: 16px; margin-top: -8px;
+    background: var(--text-2); -webkit-mask: var(--lock-shut) center / contain no-repeat; mask: var(--lock-shut) center / contain no-repeat;
+    transition: background 0.25s ease;
+  }
+  @media (hover: hover) { .faq summary:hover::after { background: var(--text); } }
+  .faq details[open] summary { color: var(--cyan-2); }
+  .faq details[open] summary::before { background: var(--cyan-soft); border-color: var(--cyan); box-shadow: 0 0 14px rgba(65, 217, 255, 0.4); }
+  .faq details[open] summary::after {
+    background: var(--cyan); -webkit-mask-image: var(--lock-open); mask-image: var(--lock-open);
+    animation: snap 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .faq details { position: relative; }
+  .faq details[open]::before {
+    content: ""; position: absolute; left: -16px; top: 18px; bottom: 22px; width: 3px; border-radius: 2px;
+    background: var(--cyan); box-shadow: 0 0 10px rgba(65, 217, 255, 0.5);
+  }
   .faq details p { padding: 0 0 22px; color: var(--text-2); max-width: 700px; }
 
   /* Contact and closer */
@@ -261,6 +331,7 @@
     html { scroll-behavior: auto; }
     .js .rv { opacity: 1; translate: none; transition: none; }
     .btn, .card, .contact a, .pad-lock, .shackle { transition: none; }
+    .step.passed::after, .faq details[open] summary::after { animation: none; }
   }
 </style>
 <script>if ("IntersectionObserver" in window) document.documentElement.classList.add("js")</script>
@@ -380,11 +451,12 @@
     </div>
   </section>
 
-  <section id="screens" style="padding-bottom: clamp(40px, 6vw, 72px)">
+  <section id="screens" class="screens">
+   <div class="pin">
     <div class="wrap">
       <p class="eyebrow rv">Screens</p>
       <h2 class="rv" style="--d: 60ms">The app, as it really looks.</h2>
-      <p class="lede rv" style="--d: 120ms">Six screens from Vaultly on iPhone. Swipe for more.</p>
+      <p class="lede rv" style="--d: 120ms">Six screens from Vaultly on iPhone. Keep scrolling to see them all.</p>
     </div>
     <div class="strip" tabindex="0" aria-label="App screenshots">
       <figure><div class="phone"><img src="shots/vault.jpg" alt="The vault and its albums." width="598" height="1300" loading="lazy"></div><figcaption><b>Your vault</b>Albums, favourites, videos</figcaption></figure>
@@ -394,6 +466,8 @@
       <figure><div class="phone"><img src="shots/enhance.jpg" alt="Enhance before and after." width="598" height="1300" loading="lazy"></div><figcaption><b>Enhance</b>One tap, original kept</figcaption></figure>
       <figure><div class="phone"><img src="shots/settings.jpg" alt="Settings with backup." width="598" height="1300" loading="lazy"></div><figcaption><b>Backup</b>Encrypted, automatic</figcaption></figure>
     </div>
+    <div class="wrap"><div class="strip-bar" aria-hidden="true"><i></i></div></div>
+   </div>
   </section>
 
   <section id="features" style="padding-top: clamp(40px, 6vw, 72px)">
@@ -476,17 +550,54 @@
 
   const nav = document.getElementById("nav");
   const rail = document.querySelector("#route .rail");
+  const rider = rail.querySelector(".rider");
+  const steps = document.querySelectorAll("#route .step");
+
+  // Screens: pinned while vertical scroll slides the strip across. See the .screens.pinned comment.
+  const screens = document.getElementById("screens");
+  const pin = screens.querySelector(".pin");
+  const track = screens.querySelector(".strip");
+  let travel = 0;
+  function sizeScreens() {
+    // Phone height = the pin's height less everything else in it, counting the tallest caption; width follows the
+    // 598 x 1300 shots. Twice, because a narrower phone wraps its captions onto more lines.
+    const vw = document.documentElement.clientWidth;
+    for (let pass = 0; pass < 2; pass++) {
+      const caption = Math.max(...[...track.querySelectorAll("figure")].map((f) => f.offsetHeight - f.querySelector(".phone").offsetHeight));
+      const others = [...pin.children].reduce((sum, el) => sum + (el === track ? 0 : el.offsetHeight), 0);
+      const pads = parseFloat(getComputedStyle(track).paddingTop) + parseFloat(getComputedStyle(track).paddingBottom);
+      const room = pin.clientHeight - parseFloat(getComputedStyle(pin).paddingTop) - others - pads - caption - 12;
+      screens.style.setProperty("--shot", Math.round(Math.max(100, Math.min(room * 598 / 1300, 320, vw * 0.7))) + "px");
+    }
+    travel = Math.max(0, track.offsetWidth - vw);
+    screens.style.height = pin.offsetHeight + travel + "px";
+  }
+  function moveScreens() {
+    const p = travel ? Math.min(1, Math.max(0, -screens.getBoundingClientRect().top / travel)) : 0;
+    track.style.translate = (-p * travel).toFixed(1) + "px 0";
+    screens.style.setProperty("--sp", p.toFixed(4));
+  }
+  if (document.documentElement.classList.contains("js")) {
+    screens.classList.add("pinned");
+    track.removeAttribute("tabindex");
+    sizeScreens();
+  }
+
   let queued = false;
   function onScroll() {
     queued = false;
     nav.classList.toggle("scrolled", scrollY > 8);
+    if (screens.classList.contains("pinned")) moveScreens();
     // The lock sits level with the middle of the window, held to the ends of the rail.
     const r = rail.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, (innerHeight * 0.5 - r.top) / r.height));
     rail.style.setProperty("--p", (p * 100).toFixed(2) + "%");
+    // A step locks once the lock's centre reaches its marker's centre (19px below the step's top).
+    const at = rider.getBoundingClientRect().top + 19;
+    steps.forEach((s) => s.classList.toggle("passed", at >= s.getBoundingClientRect().top + 17));
   }
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  addEventListener("resize", onScroll);
+  addEventListener("resize", () => { if (screens.classList.contains("pinned")) sizeScreens(); onScroll(); });
   onScroll();
 
   document.querySelectorAll(".card").forEach((card) => {
