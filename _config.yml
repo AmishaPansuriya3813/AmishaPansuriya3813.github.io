@@ -1,0 +1,7 @@
+# Each app's name, filled into the pages by the GitHub Pages (Jekyll) build. Rename an app here only.
+# Pages use {{ site.<app>.name }}, in curly quotes inside a sentence when the name is plain words, and
+# `| upcase` on the departures board. Only files that open with a --- front matter block are filled in.
+trainlive:
+  name: "Where Is My Train"
+vaultly:
+  name: "Vaultly"

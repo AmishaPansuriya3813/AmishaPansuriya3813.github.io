@@ -1,12 +1,14 @@
+---
+---
 <!doctype html>
 <html lang="en">
 <head>
-<!-- Vaultly's Marketing URL page: a photo's way into the vault told as you scroll, in the app's own dark glass and
+<!-- {{ site.vaultly.name }}'s Marketing URL page: a photo's way into the vault told as you scroll, in the app's own dark glass and
      cyan. Built as trainlive/ is. AdMob reads app-ads.txt only at the site root, which serves every app here. Once
-     App Store Connect gives Vaultly its id, turn each "Coming soon" into an App Store link and add downloadUrl. -->
+     App Store Connect gives {{ site.vaultly.name }} its id, turn each "Coming soon" into an App Store link and add downloadUrl. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vaultly: Secret Album &amp; Private Locker</title>
+<title>{{ site.vaultly.name }}: Secret Album &amp; Private Locker</title>
 <meta name="description" content="Hide private photos and videos in an encrypted vault on your iPhone, opened only by your passcode, Face ID or Touch ID, with an encrypted backup you choose.">
 <link rel="canonical" href="https://amishapansuriya3813.github.io/vaultly/">
 <meta name="theme-color" content="#0A0A0B">
@@ -14,23 +16,23 @@
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Vaultly">
+<meta property="og:site_name" content="{{ site.vaultly.name }}">
 <meta property="og:url" content="https://amishapansuriya3813.github.io/vaultly/">
-<meta property="og:title" content="Vaultly: Secret Album &amp; Private Locker">
+<meta property="og:title" content="{{ site.vaultly.name }}: Secret Album &amp; Private Locker">
 <meta property="og:description" content="Hide private photos and videos in an encrypted vault on your iPhone, behind your passcode, Face ID or Touch ID.">
 <meta property="og:image" content="https://amishapansuriya3813.github.io/vaultly/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Vaultly app icon beside an iPhone showing the vault with its albums.">
+<meta property="og:image:alt" content="The {{ site.vaultly.name }} app icon beside an iPhone showing the vault with its albums.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Vaultly: Secret Album &amp; Private Locker">
+<meta name="twitter:title" content="{{ site.vaultly.name }}: Secret Album &amp; Private Locker">
 <meta name="twitter:description" content="Hide private photos and videos in an encrypted vault on your iPhone, behind your passcode, Face ID or Touch ID.">
 <meta name="twitter:image" content="https://amishapansuriya3813.github.io/vaultly/og.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Vaultly: Secret Album & Private Locker",
+  "name": "{{ site.vaultly.name }}: Secret Album & Private Locker",
   "operatingSystem": "iOS",
   "applicationCategory": "UtilitiesApplication",
   "description": "Hide private photos and videos in an encrypted vault on iPhone and iPad, opened by a passcode, Face ID or Touch ID, with an encrypted backup to a folder you choose.",
@@ -341,7 +343,7 @@
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="icon.png" alt="" width="32" height="32">Vaultly</a>
+    <a class="brand" href="#top"><img src="icon.png" alt="" width="32" height="32">{{ site.vaultly.name }}</a>
     <nav aria-label="Sections">
       <a href="#story">How it works</a>
       <a href="#screens">Screens</a>
@@ -359,7 +361,7 @@
       <div>
         <p class="eyebrow rv">Private photo vault · iPhone and iPad</p>
         <h1 class="rv" style="--d: 80ms">Some photos are <em>just for you.</em></h1>
-        <p class="lede rv" style="--d: 160ms">Pick the photos and videos you want to keep to yourself, tap Hide, and Vaultly moves them into an encrypted vault that only your passcode, Face ID or Touch ID opens. No account, no sign-up.</p>
+        <p class="lede rv" style="--d: 160ms">Pick the photos and videos you want to keep to yourself, tap Hide, and {{ site.vaultly.name }} moves them into an encrypted vault that only your passcode, Face ID or Touch ID opens. No account, no sign-up.</p>
         <div class="hero-cta rv" style="--d: 240ms">
           <span class="btn btn-primary soon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.8zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
@@ -369,7 +371,7 @@
         </div>
         <p class="hero-meta rv" style="--d: 320ms">Free · No account · 15 languages · Supported by ads</p>
       </div>
-      <div class="pad rv" id="pad" style="--d: 200ms" role="img" aria-label="Vaultly's passcode screen: enter four digits to open the vault.">
+      <div class="pad rv" id="pad" style="--d: 200ms" role="img" aria-label="{{ site.vaultly.name }}'s passcode screen: enter four digits to open the vault.">
         <div class="pad-lock" aria-hidden="true">
           <svg viewBox="0 0 32 32"><path class="shackle" d="M10 14v-4a6 6 0 0 1 12 0v4"/><rect x="7" y="14" width="18" height="13" rx="3.5"/></svg>
         </div>
@@ -402,10 +404,10 @@
           <div class="rv">
             <p class="step-no">01 <span>· Select</span></p>
             <h3>Pick what's private.</h3>
-            <p>In the Library tab, tap Select and choose the photos and videos you want to keep to yourself. Tap Hide and Vaultly copies them into the vault. iOS then asks whether to delete the originals from Photos, and you can turn that question off.</p>
+            <p>In the Library tab, tap Select and choose the photos and videos you want to keep to yourself. Tap Hide and {{ site.vaultly.name }} copies them into the vault. iOS then asks whether to delete the originals from Photos, and you can turn that question off.</p>
             <div class="chips"><span class="chip">Photos</span><span class="chip">Videos</span><span class="chip">Hide in one tap</span></div>
           </div>
-          <div class="phone rv" style="--d: 120ms"><img src="shots/hide.jpg" alt="Vaultly's Library with eight photos selected and the Hide and Delete buttons." width="598" height="1300" loading="lazy"></div>
+          <div class="phone rv" style="--d: 120ms"><img src="shots/hide.jpg" alt="{{ site.vaultly.name }}'s Library with eight photos selected and the Hide and Delete buttons." width="598" height="1300" loading="lazy"></div>
         </article>
 
         <article class="step">
@@ -415,7 +417,7 @@
             <p>The first visit to the vault asks for a 4-digit passcode, and you can unlock with Face ID or Touch ID instead. Leave the app and the vault locks itself. Forgot the passcode? Confirm with your iPhone's own passcode and set a new one; nothing inside is lost.</p>
             <div class="chips"><span class="chip">Passcode</span><span class="chip">Face ID</span><span class="chip">Touch ID</span><span class="chip">Auto-lock</span></div>
           </div>
-          <div class="phone rv" style="--d: 120ms"><img src="shots/passcode.jpg" alt="Vaultly's passcode screen with two of four digits entered." width="598" height="1300" loading="lazy"></div>
+          <div class="phone rv" style="--d: 120ms"><img src="shots/passcode.jpg" alt="{{ site.vaultly.name }}'s passcode screen with two of four digits entered." width="598" height="1300" loading="lazy"></div>
         </article>
 
         <article class="step">
@@ -442,10 +444,10 @@
           <div class="rv">
             <p class="step-no">05 <span>· Back up</span></p>
             <h3>An encrypted copy, wherever you choose.</h3>
-            <p>Pick a folder in iCloud Drive or On My iPhone and Vaultly keeps an encrypted copy there by itself. Reinstall, or move to a new iPhone with iCloud Keychain on, and your hidden items come back.</p>
+            <p>Pick a folder in iCloud Drive or On My iPhone and {{ site.vaultly.name }} keeps an encrypted copy there by itself. Reinstall, or move to a new iPhone with iCloud Keychain on, and your hidden items come back.</p>
             <div class="chips"><span class="chip">iCloud Drive</span><span class="chip">On My iPhone</span><span class="chip">New iPhone</span></div>
           </div>
-          <div class="phone rv" style="--d: 120ms"><img src="shots/settings.jpg" alt="Vaultly's Settings with Face ID, the backup folder, Back Up Now and Restore from Backup." width="598" height="1300" loading="lazy"></div>
+          <div class="phone rv" style="--d: 120ms"><img src="shots/settings.jpg" alt="{{ site.vaultly.name }}'s Settings with Face ID, the backup folder, Back Up Now and Restore from Backup." width="598" height="1300" loading="lazy"></div>
         </article>
       </div>
     </div>
@@ -456,7 +458,7 @@
     <div class="wrap">
       <p class="eyebrow rv">Screens</p>
       <h2 class="rv" style="--d: 60ms">The app, as it really looks.</h2>
-      <p class="lede rv" style="--d: 120ms">Six screens from Vaultly on iPhone. Keep scrolling to see them all.</p>
+      <p class="lede rv" style="--d: 120ms">Six screens from {{ site.vaultly.name }} on iPhone. Keep scrolling to see them all.</p>
     </div>
     <div class="strip" tabindex="0" aria-label="App screenshots">
       <figure><div class="phone"><img src="shots/vault.jpg" alt="The vault and its albums." width="598" height="1300" loading="lazy"></div><figcaption><b>Your vault</b>Albums, favourites, videos</figcaption></figure>
@@ -480,7 +482,7 @@
         <article class="card rv" style="--d: 140ms"><p class="code">30 DAYS</p><h3>Recently Deleted</h3><p>Deleted items wait 30 days before they are gone, and Restore brings them back.</p></article>
         <article class="card rv" style="--d: 40ms"><p class="code">NEW IPHONE</p><h3>Comes with you</h3><p>With your backup in iCloud Drive and iCloud Keychain on, a new iPhone offers to restore your vault.</p></article>
         <article class="card rv" style="--d: 110ms"><p class="code">15 LANGUAGES</p><h3>Your language</h3><p>English, Hindi, Arabic, Japanese, Chinese, Spanish and nine more, chosen inside the app, on iPhone and iPad.</p></article>
-        <article class="card rv" style="--d: 180ms"><p class="code">FREE</p><h3>Free, with ads</h3><p>Ads keep Vaultly free, with no account and nothing to buy. They never see what you hide.</p></article>
+        <article class="card rv" style="--d: 180ms"><p class="code">FREE</p><h3>Free, with ads</h3><p>Ads keep {{ site.vaultly.name }} free, with no account and nothing to buy. They never see what you hide.</p></article>
       </div>
     </div>
   </section>
@@ -490,12 +492,12 @@
       <p class="eyebrow rv">FAQ</p>
       <h2 class="rv" style="--d: 60ms">Straight answers.</h2>
       <div class="faq rv" style="--d: 120ms">
-        <details><summary>Does Vaultly upload my photos?</summary><p>No. Vaultly has no account and no server of its own. Your photos only leave your iPhone if you choose an iCloud Drive backup folder, and they are encrypted there.</p></details>
-        <details><summary>Is the original gone from Photos after I hide it?</summary><p>When you let Vaultly delete the original, Photos keeps it in its own Recently Deleted album for 30 days. To remove it for good, delete it there too.</p></details>
-        <details><summary>I forgot my vault passcode. What now?</summary><p>On the passcode screen, tap Forgot Passcode?, confirm with your iPhone's own passcode, Face ID or Touch ID, then set a new vault passcode. Your hidden items stay where they are.</p></details>
-        <details><summary>I reinstalled Vaultly. Where are my hidden items?</summary><p>Deleting the app removes the vault from the device. If you had a backup folder, open Settings, then Restore from Backup, and pick that folder.</p></details>
-        <details><summary>Why are there ads?</summary><p>Ads from Google AdMob pay for Vaultly, so it stays free for everyone. Where the law asks for it, you are asked for consent first. The ads never see your photos or your vault.</p></details>
-        <details><summary>Does it work on iPad?</summary><p>Yes. Vaultly runs on iPhone and iPad, in 15 languages.</p></details>
+        <details><summary>Does {{ site.vaultly.name }} upload my photos?</summary><p>No. {{ site.vaultly.name }} has no account and no server of its own. Your photos only leave your iPhone if you choose an iCloud Drive backup folder, and they are encrypted there.</p></details>
+        <details><summary>Is the original gone from Photos after I hide it?</summary><p>When you let {{ site.vaultly.name }} delete the original, Photos keeps it in its own Recently Deleted album for 30 days. To remove it for good, delete it there too.</p></details>
+        <details><summary>I forgot my vault passcode. What now?</summary><p>On the passcode screen, tap ‘Forgot Passcode?’, confirm with your iPhone's own passcode, Face ID or Touch ID, then set a new vault passcode. Your hidden items stay where they are.</p></details>
+        <details><summary>I reinstalled {{ site.vaultly.name }}. Where are my hidden items?</summary><p>Deleting the app removes the vault from the device. If you had a backup folder, open Settings, then Restore from Backup, and pick that folder.</p></details>
+        <details><summary>Why are there ads?</summary><p>Ads from Google AdMob pay for {{ site.vaultly.name }}, so it stays free for everyone. Where the law asks for it, you are asked for consent first. The ads never see your photos or your vault.</p></details>
+        <details><summary>Does it work on iPad?</summary><p>Yes. {{ site.vaultly.name }} runs on iPhone and iPad, in 15 languages.</p></details>
       </div>
     </div>
   </section>
@@ -524,7 +526,7 @@
 
 <footer>
   <div class="wrap">
-    <p>Vaultly is free and supported by ads from Google AdMob. It is an independent app. iPhone, iPad, iCloud, Face ID and Touch ID are trademarks of Apple Inc. © 2026 Amisha Pansuriya</p>
+    <p>{{ site.vaultly.name }} is free and supported by ads from Google AdMob. It is an independent app. iPhone, iPad, iCloud, Face ID and Touch ID are trademarks of Apple Inc. © 2026 Amisha Pansuriya</p>
     <nav aria-label="Links">
       <a href="https://sites.google.com/view/vaultly/help-center">Help Center</a>
       <a href="https://sites.google.com/view/vaultly/privacy-policy">Privacy Policy</a>

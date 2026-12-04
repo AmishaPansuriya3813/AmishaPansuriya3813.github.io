@@ -1,14 +1,16 @@
+---
+---
 <!doctype html>
 <html lang="en">
 <head>
 <!-- The site's front door, told as a station: the apps are departures on a split-flap board, then a spotlight per
-     app in its own colours (Where Is My Train's day, then a diagonal cut into Vaultly's night), what every app promises,
+     app in its own colours ({{ site.trainlive.name }}'s day, then a diagonal cut into {{ site.vaultly.name }}'s night), what every app promises,
      and support links. Each app's Marketing URL is its own folder (trainlive/, vaultly/); this root also hosts
      app-ads.txt for all of them. A new app gets a folder, a board row, a spotlight and a support row here. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amisha Pansuriya · iPhone Apps</title>
-<meta name="description" content="iPhone apps by Amisha Pansuriya: Where Is My Train for live Indian train status, and Vaultly, a private photo and video vault. Free, no account, supported by ads.">
+<meta name="description" content="iPhone apps by Amisha Pansuriya: ‘{{ site.trainlive.name }}’ for live Indian train status, and {{ site.vaultly.name }}, a private photo and video vault. Free, no account, supported by ads.">
 <link rel="canonical" href="https://amishapansuriya3813.github.io/">
 <meta name="theme-color" content="#F4F3EF">
 <meta name="color-scheme" content="light">
@@ -16,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amishapansuriya3813.github.io/">
 <meta property="og:title" content="Amisha Pansuriya · iPhone Apps">
-<meta property="og:description" content="Where Is My Train for live Indian train status, and Vaultly, a private photo and video vault.">
+<meta property="og:description" content="‘{{ site.trainlive.name }}’ for live Indian train status, and {{ site.vaultly.name }}, a private photo and video vault.">
 <meta property="og:image" content="https://amishapansuriya3813.github.io/trainlive/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
@@ -27,8 +29,8 @@
   "email": "amishapansuriya3813@gmail.com",
   "url": "https://amishapansuriya3813.github.io/",
   "makesOffer": [
-    { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "Where Is My Train", "operatingSystem": "iOS", "applicationCategory": "TravelApplication", "url": "https://amishapansuriya3813.github.io/trainlive/" } },
-    { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "Vaultly: Secret Album & Private Locker", "operatingSystem": "iOS", "applicationCategory": "UtilitiesApplication", "url": "https://amishapansuriya3813.github.io/vaultly/" } }
+    { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "{{ site.trainlive.name }}", "operatingSystem": "iOS", "applicationCategory": "TravelApplication", "url": "https://amishapansuriya3813.github.io/trainlive/" } },
+    { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "{{ site.vaultly.name }}: Secret Album & Private Locker", "operatingSystem": "iOS", "applicationCategory": "UtilitiesApplication", "url": "https://amishapansuriya3813.github.io/vaultly/" } }
   ]
 }
 </script>
@@ -112,8 +114,8 @@
   @media (max-width: 480px) { .board-cols span:nth-child(3), .line .state { font-size: 10px; } .line { gap: 10px; } }
   .trainlive { --c-bg: #FFFDF8; --c-bg-2: #F6F3EC; --c-ink: #0B1B33; --c-ink-2: #4A5568; --c-line: rgba(11, 27, 51, 0.12); --c-accent: #1E5AA8; --c-chip: rgba(30, 90, 168, 0.10); --c-glow: rgba(30, 90, 168, 0.18); --c-frame: #0B1B33; }
   .vaultly { --c-bg: #0A0A0B; --c-bg-2: #0D1417; --c-ink: #F2F6F8; --c-ink-2: #A5B1B8; --c-line: rgba(255, 255, 255, 0.10); --c-accent: #41D9FF; --c-chip: rgba(65, 217, 255, 0.12); --c-glow: rgba(65, 217, 255, 0.22); --c-frame: #1B2226; }
-  /* Spotlights: one band per app in its palette, words beside three fanned screenshots. Vaultly's night starts on a
-     diagonal cut over Where Is My Train's day; the fans are 3D stages that follow the pointer (see .fan). */
+  /* Spotlights: one band per app in its palette, words beside three fanned screenshots. {{ site.vaultly.name }}'s night starts on a
+     diagonal cut over {{ site.trainlive.name }}'s day; the fans are 3D stages that follow the pointer (see .fan). */
   .spot { background: var(--c-bg-2); color: var(--c-ink); overflow: hidden; }
   .spot.vaultly { --cut: clamp(40px, 6vw, 80px); clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%); margin-top: calc(var(--cut) * -1); padding-top: calc(clamp(56px, 8vw, 96px) + var(--cut)); }
   .spot .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
@@ -156,7 +158,7 @@
     transition: opacity 0.5s ease;
   }
   .fan.live .phone::after { opacity: 1; }
-  /* Glare strength per app: Vaultly's near-black screens show white glare far more than Where Is My Train's light ones. */
+  /* Glare strength per app: {{ site.vaultly.name }}'s near-black screens show white glare far more than {{ site.trainlive.name }}'s light ones. */
   .spot.trainlive { --shine: 0.22; }
   .spot.vaultly { --shine: 0.07; }
   .fan .phone:nth-child(1) { translate: -115% -48%; rotate: -8deg; --z: -50px; --turn: 16deg; --k: 10px; --shade: 0.22; }
@@ -220,7 +222,7 @@
       <div>
         <p class="eyebrow rv">iPhone apps by Amisha Pansuriya</p>
         <h1 class="rv" style="--d: 80ms">Small apps. <em>One job each,</em> done well.</h1>
-        <p class="lede rv" style="--d: 160ms">Where Is My Train shows the live running status of any Indian train. Vaultly keeps your private photos and videos behind a lock only you can open. Pick a line on the board.</p>
+        <p class="lede rv" style="--d: 160ms">‘{{ site.trainlive.name }}’ shows the live running status of any Indian train. {{ site.vaultly.name }} keeps your private photos and videos behind a lock only you can open. Pick a line on the board.</p>
         <div class="facts">
           <div class="fact rv" style="--d: 200ms"><b>Free</b><span>Supported by ads, nothing to buy</span></div>
           <div class="fact rv" style="--d: 250ms"><b>No account</b><span>No sign-up, no login</span></div>
@@ -236,13 +238,13 @@
         <div class="board-cols" aria-hidden="true"><span></span><span>APP</span><span>STATUS</span><span></span></div>
         <a class="line" href="trainlive/">
           <img src="trainlive/icon.png" alt="" width="34" height="34">
-          <span class="what"><b data-flap>WHERE IS MY TRAIN</b><span>Live train status · Travel</span></span>
+          <span class="what"><b data-flap>{{ site.trainlive.name | upcase }}</b><span>Live train status · Travel</span></span>
           <span class="state live">ON THE APP STORE</span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
         <a class="line" href="vaultly/">
           <img src="vaultly/icon.png" alt="" width="34" height="34">
-          <span class="what"><b data-flap>VAULTLY</b><span>Private photo vault · Privacy</span></span>
+          <span class="what"><b data-flap>{{ site.vaultly.name | upcase }}</b><span>Private photo vault · Privacy</span></span>
           <span class="state soon">COMING SOON</span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
@@ -254,13 +256,13 @@
   <section class="spot trainlive" aria-labelledby="tl-title">
     <div class="wrap">
       <div class="words">
-        <p class="eyebrow rv">Where Is My Train · Travel</p>
+        <p class="eyebrow rv">{{ site.trainlive.name }} · Travel</p>
         <h2 class="rv" id="tl-title" style="--d: 60ms">Where's my train? Right here.</h2>
         <p class="lede rv" style="--d: 120ms">Type a train number like 12951, or a name like Rajdhani, and see the running status at a glance.</p>
         <ul class="points rv" style="--d: 180ms">
           <li><b>Live running status.</b> The current station, the delay, the platform and the expected time at every stop.</li>
           <li><b>Lock Screen and Dynamic Island.</b> Follow the train without opening the app.</li>
-          <li><b>Station alarms.</b> Sleep on a long trip; Where Is My Train rings before your stop.</li>
+          <li><b>Station alarms.</b> Sleep on a long trip; ‘{{ site.trainlive.name }}’ rings before your stop.</li>
           <li><b>No signal, still an estimate.</b> A built-in timetable and your GPS keep it going offline.</li>
           <li><b>Between stations and route map.</b> Next trains from now, and the whole route on the real track.</li>
         </ul>
@@ -269,7 +271,7 @@
           <a class="btn btn-line" href="trainlive/">See the whole journey</a>
         </div>
       </div>
-      <div class="fan rv" aria-label="Where Is My Train screens">
+      <div class="fan rv" aria-label="{{ site.trainlive.name }} screens">
         <div class="phone"><img src="trainlive/shots/stops.jpg" alt="A train's stop list with times and platforms." width="598" height="1300" loading="lazy"></div>
         <div class="phone"><img src="trainlive/shots/status.jpg" alt="A train's live running status." width="598" height="1300" loading="lazy"></div>
         <div class="phone"><img src="trainlive/shots/map.jpg" alt="The route map on the rail track." width="598" height="1300" loading="lazy"></div>
@@ -280,7 +282,7 @@
   <section class="spot vaultly flip" aria-labelledby="va-title">
     <div class="wrap">
       <div class="words">
-        <p class="eyebrow rv">Vaultly · Privacy</p>
+        <p class="eyebrow rv">{{ site.vaultly.name }} · Privacy</p>
         <h2 class="rv" id="va-title" style="--d: 60ms">Some photos are just for you.</h2>
         <p class="lede rv" style="--d: 120ms">Pick the photos and videos you want to keep to yourself, tap Hide, and they move into a vault only you can open.</p>
         <ul class="points rv" style="--d: 180ms">
@@ -295,7 +297,7 @@
           <a class="btn btn-line" href="vaultly/">See how it works</a>
         </div>
       </div>
-      <div class="fan rv" aria-label="Vaultly screens">
+      <div class="fan rv" aria-label="{{ site.vaultly.name }} screens">
         <div class="phone"><img src="vaultly/shots/hide.jpg" alt="Selecting photos to hide." width="598" height="1300" loading="lazy"></div>
         <div class="phone"><img src="vaultly/shots/vault.jpg" alt="The vault with its albums." width="598" height="1300" loading="lazy"></div>
         <div class="phone"><img src="vaultly/shots/enhance.jpg" alt="Enhance before and after." width="598" height="1300" loading="lazy"></div>
@@ -325,13 +327,13 @@
       <div class="support rv" style="--d: 160ms">
         <div class="row head"><span>App</span><span>Help</span><span>Privacy</span><span>Terms</span></div>
         <div class="row">
-          <span class="who"><img src="trainlive/icon.png" alt="" width="32" height="32">Where Is My Train</span>
+          <span class="who"><img src="trainlive/icon.png" alt="" width="32" height="32">{{ site.trainlive.name }}</span>
           <a href="https://sites.google.com/view/live-train/help-center">Help Center</a>
           <a href="https://sites.google.com/view/live-train/privacy-policy">Privacy Policy</a>
           <a href="https://sites.google.com/view/live-train/terms-of-use">Terms of Use</a>
         </div>
         <div class="row">
-          <span class="who"><img src="vaultly/icon.png" alt="" width="32" height="32">Vaultly</span>
+          <span class="who"><img src="vaultly/icon.png" alt="" width="32" height="32">{{ site.vaultly.name }}</span>
           <a href="https://sites.google.com/view/vaultly/help-center">Help Center</a>
           <a href="https://sites.google.com/view/vaultly/privacy-policy">Privacy Policy</a>
           <a href="https://sites.google.com/view/vaultly/terms-of-use">Terms of Use</a>
@@ -344,7 +346,7 @@
 
 <footer>
   <div class="wrap">
-    <p>Where Is My Train is independent and is not affiliated with Indian Railways, CRIS or IRCTC. iPhone, iCloud, Face ID and Touch ID are trademarks of Apple Inc.</p>
+    <p>‘{{ site.trainlive.name }}’ is independent and is not affiliated with Indian Railways, CRIS or IRCTC. iPhone, iCloud, Face ID and Touch ID are trademarks of Apple Inc.</p>
     <p>© 2026 Amisha Pansuriya</p>
   </div>
 </footer>
@@ -373,7 +375,7 @@
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduce) {
-    // Board letters flip through random ones before settling, once, row by row (as on Where Is My Train's page).
+    // Board letters flip through random ones before settling, once, row by row (as on {{ site.trainlive.name }}'s page).
     const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     document.querySelectorAll("[data-flap]").forEach((el, row) => {
       const text = el.textContent;

@@ -1,12 +1,14 @@
+---
+---
 <!doctype html>
 <html lang="en">
 <head>
-<!-- Where Is My Train's Marketing URL page: one train's journey told as you scroll. The root index.html is the hub that
+<!-- {{ site.trainlive.name }}'s Marketing URL page: one train's journey told as you scroll. The root index.html is the hub that
      links every app, and the site root's app-ads.txt serves them all. Example times are 12951's from the app's
      built-in timetable. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Where Is My Train · Live Train Status for Indian Trains</title>
+<title>{{ site.trainlive.name }} · Live Train Status for Indian Trains</title>
 <meta name="description" content="Live running status for Indian trains on iPhone: the delay, the platform and the expected time at every stop, Lock Screen tracking, station alarms and an offline estimate.">
 <link rel="canonical" href="https://amishapansuriya3813.github.io/trainlive/">
 <meta name="theme-color" content="#F6F3EC">
@@ -14,23 +16,23 @@
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Where Is My Train">
+<meta property="og:site_name" content="{{ site.trainlive.name }}">
 <meta property="og:url" content="https://amishapansuriya3813.github.io/trainlive/">
-<meta property="og:title" content="Where Is My Train · Live Train Status">
+<meta property="og:title" content="{{ site.trainlive.name }} · Live Train Status">
 <meta property="og:description" content="Where your Indian train is right now: delay, platform and times at every stop, on your Lock Screen and even offline.">
 <meta property="og:image" content="https://amishapansuriya3813.github.io/trainlive/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Where Is My Train app icon beside an iPhone showing a train's live running status.">
+<meta property="og:image:alt" content="‘{{ site.trainlive.name }}’ app icon beside an iPhone showing a train's live running status.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Where Is My Train · Live Train Status">
+<meta name="twitter:title" content="{{ site.trainlive.name }} · Live Train Status">
 <meta name="twitter:description" content="Where your Indian train is right now: delay, platform and times at every stop, on your Lock Screen and even offline.">
 <meta name="twitter:image" content="https://amishapansuriya3813.github.io/trainlive/og.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Where Is My Train",
+  "name": "{{ site.trainlive.name }}",
   "operatingSystem": "iOS",
   "applicationCategory": "TravelApplication",
   "description": "Live running status for Indian trains, Lock Screen tracking, station alarms and an offline estimate from a built-in timetable.",
@@ -330,7 +332,7 @@
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="icon.png" alt="" width="32" height="32">Where Is My Train</a>
+    <a class="brand" href="#top"><img src="icon.png" alt="" width="32" height="32">{{ site.trainlive.name }}</a>
     <nav aria-label="Sections">
       <a href="#journey">Journey</a>
       <a href="#screens">Screens</a>
@@ -348,7 +350,7 @@
       <div>
         <p class="eyebrow rv">Live train status · iPhone</p>
         <h1 class="rv" style="--d: 80ms">Where's my train? <em>Right here.</em></h1>
-        <p class="lede rv" style="--d: 160ms">Type a train number like 12951, or a name like Rajdhani. Where Is My Train shows the current station, the delay, the platform and the expected time at every stop, then keeps up on your Lock Screen and even without signal.</p>
+        <p class="lede rv" style="--d: 160ms">Type a train number like 12951, or a name like Rajdhani. ‘{{ site.trainlive.name }}’ shows the current station, the delay, the platform and the expected time at every stop, then keeps up on your Lock Screen and even without signal.</p>
         <div class="hero-cta rv" style="--d: 240ms">
           <a class="btn btn-primary" href="https://apps.apple.com/app/id6840322248">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.8zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
@@ -387,7 +389,7 @@
       <div class="journey-head">
         <p class="eyebrow rv">One night on the Rajdhani</p>
         <h2 class="rv" style="--d: 60ms">Ride along from Mumbai to New Delhi.</h2>
-        <p class="lede rv" style="--d: 120ms">Fifteen and a half hours, six stops on the way and a few stretches with no signal. Here is what Where Is My Train does at each one.</p>
+        <p class="lede rv" style="--d: 120ms">Fifteen and a half hours, six stops on the way and a few stretches with no signal. Here is what ‘{{ site.trainlive.name }}’ does at each one.</p>
       </div>
 
       <div class="route" id="route">
@@ -403,14 +405,14 @@
             <p>Open 12951 and the running status is right there: the current or next station, the delay, the platform and the expected time at every stop, for today's run and recent ones.</p>
             <div class="chips"><span class="chip">Live status</span><span class="chip">Delay</span><span class="chip">Platform</span><span class="chip">Every stop</span></div>
           </div>
-          <div class="phone rv" style="--d: 120ms"><img src="shots/status.jpg" alt="Where Is My Train showing a train's live status: running late, the last station crossed and the next stop." width="598" height="1300" loading="lazy"></div>
+          <div class="phone rv" style="--d: 120ms"><img src="shots/status.jpg" alt="‘{{ site.trainlive.name }}’ showing a train's live status: running late, the last station crossed and the next stop." width="598" height="1300" loading="lazy"></div>
         </article>
 
         <article class="stop">
           <div class="rv">
             <p class="stop-time">19:43 <span>· Surat</span></p>
             <h3>Pocket the phone. The Lock Screen keeps up.</h3>
-            <p>Turn on Show on Lock Screen and follow the train without opening the app: the next stop, the delay and how far along the journey is, in the Dynamic Island too.</p>
+            <p>Turn on ‘Show on Lock Screen’ and follow the train without opening the app: the next stop, the delay and how far along the journey is, in the Dynamic Island too.</p>
             <div class="chips"><span class="chip">Live Activity</span><span class="chip">Dynamic Island</span></div>
           </div>
           <div class="phone rv" style="--d: 120ms"><img src="shots/stops.jpg" alt="The stop list of a train with arrival and departure times and platforms." width="598" height="1300" loading="lazy"></div>
@@ -420,7 +422,7 @@
           <div class="rv">
             <p class="stop-time">00:25 <span>· Ratlam Jn</span></p>
             <h3>No signal? Still an estimate.</h3>
-            <p>When the network drops, Where Is My Train estimates where the train is from the timetable built into the app. Turn on I'm on this train and your GPS sharpens it. Your location never leaves your iPhone.</p>
+            <p>When the network drops, ‘{{ site.trainlive.name }}’ estimates where the train is from the timetable built into the app. Turn on ‘I’m on this train’ and your GPS sharpens it. Your location never leaves your iPhone.</p>
             <div class="chips"><span class="chip amber">Offline</span><span class="chip">Built-in timetable</span><span class="chip">GPS on board</span></div>
           </div>
           <div class="phone rv" style="--d: 120ms"><img src="shots/between.jpg" alt="Trains running between two stations, sorted from now." width="598" height="1300" loading="lazy"></div>
@@ -430,7 +432,7 @@
           <div class="rv">
             <p class="stop-time">03:15 <span>· Kota Jn</span></p>
             <h3>Asleep? Your stop wakes you.</h3>
-            <p>Tap the bell beside your station and choose how early you want the alarm. Where Is My Train rings before the train is due, so you can rest on a long journey and still get off at the right stop.</p>
+            <p>Tap the bell beside your station and choose how early you want the alarm. ‘{{ site.trainlive.name }}’ rings before the train is due, so you can rest on a long journey and still get off at the right stop.</p>
             <div class="chips"><span class="chip">Station alarms</span><span class="chip">Your lead time</span></div>
           </div>
           <div class="phone rv" style="--d: 120ms"><img src="shots/alarms.jpg" alt="The Alarms tab listing station alarms for upcoming journeys." width="598" height="1300" loading="lazy"></div>
@@ -446,7 +448,7 @@
           <div class="phone rv" style="--d: 120ms"><img src="shots/map.jpg" alt="The full-screen route map with the train's position and named stations." width="598" height="1300" loading="lazy"></div>
         </article>
 
-        <p class="note">Times are 12951's from Where Is My Train's built-in timetable. On a real run, the app shows the live ones.</p>
+        <p class="note">Times are 12951's from the app's built-in timetable. On a real run, the app shows the live ones.</p>
       </div>
     </div>
   </section>
@@ -456,7 +458,7 @@
     <div class="wrap">
       <p class="eyebrow rv">Screens</p>
       <h2 class="rv" style="--d: 60ms">The app, as it really looks.</h2>
-      <p class="lede rv" style="--d: 120ms">Six screens from Where Is My Train on iPhone. Keep scrolling to see them all.</p>
+      <p class="lede rv" style="--d: 120ms">Six screens from ‘{{ site.trainlive.name }}’ on iPhone. Keep scrolling to see them all.</p>
     </div>
     <div class="strip" tabindex="0" aria-label="App screenshots">
       <figure><div class="phone"><img src="shots/search.jpg" alt="Search by train number or name." width="598" height="1300" loading="lazy"></div><figcaption><b>Find any train</b>By number or by name</figcaption></figure>
@@ -490,12 +492,12 @@
       <p class="eyebrow rv">FAQ</p>
       <h2 class="rv" style="--d: 60ms">Straight answers.</h2>
       <div class="faq rv" style="--d: 120ms">
-        <details><summary>Where does the live status come from?</summary><p>Where Is My Train reads public train enquiry information each time you open a train, using only the train number and the date.</p></details>
+        <details><summary>Where does the live status come from?</summary><p>‘{{ site.trainlive.name }}’ reads public train enquiry information each time you open a train, using only the train number and the date.</p></details>
         <details><summary>Why does it differ from the station announcement?</summary><p>Live sources can lag by a few minutes, and platforms sometimes change at short notice. Always check station announcements before you travel.</p></details>
-        <details><summary>Does it work without internet?</summary><p>Yes. With no signal, Where Is My Train estimates the train's position from its built-in timetable, and from your GPS if you turn on I'm on this train. Live times are always more accurate when you are connected.</p></details>
-        <details><summary>Why does it ask for my location?</summary><p>Only to estimate where the train is while I'm on this train is on, and to alert you as you near a station you set an alarm for. Your location stays on your iPhone.</p></details>
-        <details><summary>Why are there ads?</summary><p>Ads pay for Where Is My Train, so live train status stays free for everyone, with no account and nothing to buy.</p></details>
-        <details><summary>Is Where Is My Train an official railway app?</summary><p>No. Where Is My Train is independent and is not affiliated with Indian Railways, CRIS or IRCTC.</p></details>
+        <details><summary>Does it work without internet?</summary><p>Yes. With no signal, ‘{{ site.trainlive.name }}’ estimates the train's position from its built-in timetable, and from your GPS if you turn on ‘I’m on this train’. Live times are always more accurate when you are connected.</p></details>
+        <details><summary>Why does it ask for my location?</summary><p>Only to estimate where the train is while ‘I’m on this train’ is on, and to alert you as you near a station you set an alarm for. Your location stays on your iPhone.</p></details>
+        <details><summary>Why are there ads?</summary><p>Ads pay for ‘{{ site.trainlive.name }}’, so live train status stays free for everyone, with no account and nothing to buy.</p></details>
+        <details><summary>Is ‘{{ site.trainlive.name }}’ an official railway app?</summary><p>No. It is independent and is not affiliated with Indian Railways, CRIS or IRCTC.</p></details>
       </div>
     </div>
   </section>
@@ -524,7 +526,7 @@
 
 <footer>
   <div class="wrap">
-    <p>Where Is My Train is free and supported by ads. It is independent and is not affiliated with Indian Railways, CRIS or IRCTC. © 2026 Amisha Pansuriya</p>
+    <p>‘{{ site.trainlive.name }}’ is free and supported by ads. It is independent and is not affiliated with Indian Railways, CRIS or IRCTC. © 2026 Amisha Pansuriya</p>
     <nav aria-label="Links">
       <a href="https://apps.apple.com/app/id6840322248">App Store</a>
       <a href="https://sites.google.com/view/live-train/help-center">Help Center</a>
