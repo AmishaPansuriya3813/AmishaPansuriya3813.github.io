@@ -1,0 +1,6 @@
+/* Lenis's own stylesheet, trimmed to what this site uses. See /assets/smooth-scroll.js. Lenis eases scrolls itself,
+   so the pages' native `scroll-behavior: smooth` (kept for when Lenis is off) would fight it. */
+html.lenis { scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth iframe { pointer-events: none; }

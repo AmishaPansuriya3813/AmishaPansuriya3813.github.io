@@ -152,21 +152,30 @@
   .journey { background: linear-gradient(180deg, var(--paper), var(--paper-2) 40%, var(--paper)); }
   .journey-head { max-width: 720px; margin-bottom: clamp(40px, 6vw, 72px); }
   .route { position: relative; padding-left: clamp(56px, 8vw, 96px); }
+  /* A real-looking track: two rails joined by sleepers. A mask cuts the gaps, so whatever is behind shows through
+     (the section's background is a gradient, so a painted page-colour overlay would show as a stripe). */
   .rail {
-    position: absolute; left: clamp(22px, 3.4vw, 40px); top: 8px; bottom: 8px; width: 6px; border-radius: 3px;
-    background: repeating-linear-gradient(180deg, rgba(11, 27, 51, 0.16) 0 10px, transparent 10px 18px);
+    --ladder: linear-gradient(90deg, #000 0 3px, transparent 3px 9px, #000 9px),
+              repeating-linear-gradient(180deg, #000 0 4px, transparent 4px 14px);
+    position: absolute; left: calc(clamp(22px, 3.4vw, 40px) - 3px); top: 8px; bottom: 8px; width: 12px;
   }
+  .rail::before, .rail-done { -webkit-mask: var(--ladder); mask: var(--ladder); }
+  .rail::before { content: ""; position: absolute; inset: 0; background: rgba(11, 27, 51, 0.2); }
+  /* Clipped, not resized, and the train moved by translate (set in px by the script), not top: changing a height or
+     top reflowed the page every frame and snapped to whole pixels, so the train stepped over the sleepers. */
   .rail-done {
-    position: absolute; left: 0; top: 0; width: 100%; height: var(--p, 0%); border-radius: 3px;
+    position: absolute; inset: 0; clip-path: inset(0 0 calc(100% - var(--p, 0%)) 0);
     background: var(--blue);
   }
   /* z-index: the stop markers come later in the page, so without it they paint over the train as it passes. */
   .loco {
-    position: absolute; z-index: 3; left: 50%; top: var(--p, 0%); width: 38px; height: 38px; margin: -19px 0 0 -19px;
+    position: absolute; z-index: 3; left: 50%; top: 0; width: 38px; height: 38px; margin: -19px 0 0 -19px;
+    will-change: translate;
     border-radius: 50%; background: var(--blue); display: grid; place-content: center;
     box-shadow: 0 0 0 6px var(--paper), 0 8px 20px rgba(30, 90, 168, 0.4);
   }
-  .loco svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  /* The app icon's train alone (it already rides .rail, so no track); even-odd cut-outs let the blue show through. */
+  .loco svg { width: 20px; height: 20px; fill: #fff; fill-rule: evenodd; }
   .stop { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px); align-items: center; }
   .stop + .stop { margin-top: clamp(56px, 9vw, 110px); }
   @media (max-width: 860px) { .stop { grid-template-columns: 1fr; } }
@@ -326,6 +335,9 @@
   }
 </style>
 <script>if ("IntersectionObserver" in window) document.documentElement.classList.add("js")</script>
+<!-- Smooth scrolling, shared by every page; its two scripts load at the end of the body, before the page's own. See
+     /assets/smooth-scroll.js. -->
+<link rel="stylesheet" href="/assets/smooth-scroll.css">
 </head>
 <body>
 <a class="sr-only" href="#journey">Skip to the journey</a>
@@ -395,7 +407,7 @@
       <div class="route" id="route">
         <div class="rail" aria-hidden="true">
           <div class="rail-done"></div>
-          <div class="loco"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 17l-2 4M15 17l2 4M8.5 14h.01M15.5 14h.01"/></svg></div>
+          <div class="loco"><svg viewBox="3 -0.09 18 18"><path d="M5 14.3V6.6Q5 3.38 7.94 3.1V2.26Q7.94 1 9.2 1h5.6q1.26 0 1.26 1.26v.84Q19 3.38 19 6.6v7.7l-.56 1.54L12 16.82l-6.44-.98ZM9.76 1.63h4.48v1.05H9.76ZM11.8 4.92H6.82L7.8 9.4h4Zm.4 0h4.98l-.98 4.48h-4ZM8.08 10.87a1.05 1.05 0 1 0 0 2.1a1.05 1.05 0 1 0 0-2.1Zm7.84 0a1.05 1.05 0 1 0 0 2.1a1.05 1.05 0 1 0 0-2.1Z"/></svg></div>
         </div>
 
         <article class="stop">
@@ -536,6 +548,8 @@
   </div>
 </footer>
 
+<script src="/assets/lenis.min.js"></script>
+<script src="/assets/smooth-scroll.js"></script>
 <script>
   // Rise-in, the train riding the rail with the scroll, the nav's edge, and the board's letters flipping in once.
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -586,20 +600,20 @@
     sizeScreens();
   }
 
-  let queued = false;
   function onScroll() {
-    queued = false;
     nav.classList.toggle("scrolled", scrollY > 8);
     if (screens.classList.contains("pinned")) moveScreens();
     // The train sits level with the middle of the window, held to the ends of the rail.
     const r = rail.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, (innerHeight * 0.5 - r.top) / r.height));
-    rail.style.setProperty("--p", (p * 100).toFixed(2) + "%");
+    rail.style.setProperty("--p", (p * 100).toFixed(3) + "%");
+    loco.style.translate = "0 " + (p * r.height).toFixed(2) + "px";
     // A station counts as passed once the train's centre reaches its marker's centre (19px below the stop's top).
     const at = loco.getBoundingClientRect().top + 19;
     stops.forEach((s) => s.classList.toggle("passed", at >= s.getBoundingClientRect().top + 17));
   }
-  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  // Once per frame, in step with the page. See /assets/smooth-scroll.js.
+  smoothScroll.onScroll(onScroll);
   addEventListener("resize", () => { if (screens.classList.contains("pinned")) sizeScreens(); onScroll(); });
   onScroll();
 

@@ -205,6 +205,9 @@
   }
 </style>
 <script>if ("IntersectionObserver" in window) document.documentElement.classList.add("js")</script>
+<!-- Smooth scrolling, shared by every page; its two scripts load at the end of the body, before the page's own. See
+     /assets/smooth-scroll.js. -->
+<link rel="stylesheet" href="/assets/smooth-scroll.css">
 </head>
 <body>
 <header class="nav">
@@ -351,6 +354,8 @@
   </div>
 </footer>
 
+<script src="/assets/lenis.min.js"></script>
+<script src="/assets/smooth-scroll.js"></script>
 <script>
   // Rise-in as things scroll into view; the fans spread their side phones as they arrive.
   if (document.documentElement.classList.contains("js")) {

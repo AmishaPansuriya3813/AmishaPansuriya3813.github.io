@@ -162,13 +162,17 @@
     position: absolute; left: clamp(22px, 3.4vw, 40px); top: 8px; bottom: 8px; width: 4px; border-radius: 2px;
     background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0 10px, transparent 10px 18px);
   }
+  /* Clipped, not resized, and the lock moved by translate (set in px by the script), not top: changing a height or
+     top reflowed the page every frame and snapped to whole pixels, so the lock stepped along the dashes. The clip
+     leaves room at the sides for the glow. */
   .rail-done {
-    position: absolute; left: 0; top: 0; width: 100%; height: var(--p, 0%); border-radius: 2px;
+    position: absolute; inset: 0; border-radius: 2px; clip-path: inset(0 -20px calc(100% - var(--p, 0%)) -20px);
     background: var(--cyan); box-shadow: 0 0 14px rgba(65, 217, 255, 0.6);
   }
   /* z-index: the step markers come later in the page, so without it they paint over the lock as it passes. */
   .rider {
-    position: absolute; z-index: 3; left: 50%; top: var(--p, 0%); width: 38px; height: 38px; margin: -19px 0 0 -19px;
+    position: absolute; z-index: 3; left: 50%; top: 0; width: 38px; height: 38px; margin: -19px 0 0 -19px;
+    will-change: translate;
     border-radius: 12px; background: var(--cyan); display: grid; place-content: center;
     box-shadow: 0 0 0 6px var(--bg-2), 0 8px 24px rgba(65, 217, 255, 0.45);
   }
@@ -337,6 +341,9 @@
   }
 </style>
 <script>if ("IntersectionObserver" in window) document.documentElement.classList.add("js")</script>
+<!-- Smooth scrolling, shared by every page; its two scripts load at the end of the body, before the page's own. See
+     /assets/smooth-scroll.js. -->
+<link rel="stylesheet" href="/assets/smooth-scroll.css">
 </head>
 <body>
 <a class="sr-only" href="#story">Skip to how it works</a>
@@ -535,8 +542,10 @@
   </div>
 </footer>
 
+<script src="/assets/lenis.min.js"></script>
+<script src="/assets/smooth-scroll.js"></script>
 <script>
-  // Rise-in, the lock riding the rail with the scroll, the nav's edge, the cards' glow, and the passcode pad typing
+  //Rise-in, the lock riding the rail with the scroll, the nav's edge, the cards' glow, and the passcode pad typing
   // itself in and unlocking.
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (document.documentElement.classList.contains("js")) {
@@ -585,20 +594,20 @@
     sizeScreens();
   }
 
-  let queued = false;
   function onScroll() {
-    queued = false;
     nav.classList.toggle("scrolled", scrollY > 8);
     if (screens.classList.contains("pinned")) moveScreens();
     // The lock sits level with the middle of the window, held to the ends of the rail.
     const r = rail.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, (innerHeight * 0.5 - r.top) / r.height));
-    rail.style.setProperty("--p", (p * 100).toFixed(2) + "%");
+    rail.style.setProperty("--p", (p * 100).toFixed(3) + "%");
+    rider.style.translate = "0 " + (p * r.height).toFixed(2) + "px";
     // A step locks once the lock's centre reaches its marker's centre (19px below the step's top).
     const at = rider.getBoundingClientRect().top + 19;
     steps.forEach((s) => s.classList.toggle("passed", at >= s.getBoundingClientRect().top + 17));
   }
-  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  // Once per frame, in step with the page. See /assets/smooth-scroll.js.
+  smoothScroll.onScroll(onScroll);
   addEventListener("resize", () => { if (screens.classList.contains("pinned")) sizeScreens(); onScroll(); });
   onScroll();
 
